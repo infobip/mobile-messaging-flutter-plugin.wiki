@@ -7,8 +7,7 @@ InfobipMobilemessaging.on(
     LibraryEvent.'<event name>',
     (event) => {
         print('Event received: ' + event.toString());
-    }
-);
+    });
 ```
 
 where `<event name>` is the name of event listed in the table.
