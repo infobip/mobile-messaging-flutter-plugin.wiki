@@ -27,6 +27,6 @@ and `/example/android/app/src/main/res/values/strings.xml` file:
 
 ## iOS setup
 
-To complete setup for iOS you need to open xCode and select your development team for signing the app for `Example` target:
+To complete setup for iOS you need to open install Cocoapod dependencies - run `cd Example/ios` & `pod update` to install them. Then open the project in the XCode and select your development team for signing the app for `Example` target:
 
 ![](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/xCodeExampleSigning.png)

@@ -1,0 +1,10 @@
+To enable logging on iOS parameter `logging: true` needs to be provided to initialization configuration, as in the [Example App](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/lib/main.dart#L56)
+
+```dart
+InfobipMobilemessaging.init(Configuration(
+    applicationCode: "<Your Application Code>",
+    iosSettings: IOSSettings(
+        logging: true,
+        notificationTypes: ["alert", "badge", "sound"]
+        )));
+```
