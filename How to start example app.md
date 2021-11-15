@@ -3,8 +3,8 @@ For Mobile Messaging Plugin we've provided an Example app, which can be easily s
 2. Run `flutter pub get` to install dependencies
 3. Provide your [application code](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) in `/example/lib/main.dart` file:
 ```dart
- await InfobipMobilemessaging.init(Configuration(
-        applicationCode: "Your Application Code",
+await InfobipMobilemessaging.init(Configuration(
+    applicationCode: "Your Application Code",
 ```
 
 ## Android setup
@@ -12,9 +12,9 @@ For Mobile Messaging Plugin we've provided an Example app, which can be easily s
 Obtain [Firebase Sender ID](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) and provide it in `/example/lib/main.dart`:
 
 ```dart
- await InfobipMobilemessaging.init(Configuration(
-        ...
-        androidSettings: AndroidSettings(firebaseSenderId: "Your Firebase Sender ID"),
+await InfobipMobilemessaging.init(Configuration(
+...
+    androidSettings: AndroidSettings(firebaseSenderId: "Your Firebase Sender ID"),
 ```
 
 and `/example/android/app/src/main/res/values/strings.xml` file:
