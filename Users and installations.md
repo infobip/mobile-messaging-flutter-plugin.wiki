@@ -3,12 +3,15 @@
 - [Installation](#installation)
     * [Enabling/disabling push registration](#enablingdisabling-push-registration)
     * [Setting installation as primary](#setting-installation-as-primary)
+    * [Custom attributes](#custom-attributes)
 - [User](#user)
     * [Personalization: phone numbers, emails and external user ID](#personalization-phone-numbers-emails-and-external-user-id)
         + [External User ID](#external-user-id)
         + [Depersonalization](#depersonalization)
         + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
     * [Standard attributes](#standard-attributes)
+    * [Custom attributes](#custom-attributes-1)
+    * [Tags](#tags)
 
 ## Terminology
 
@@ -31,13 +34,17 @@ var installation = await InfobipMobilemessaging.fetchInstallation();
 ### Enabling/disabling push registration
 You can temporarily "disable" your installation if you don't want to receive push notifications:
 ```dart
-InfobipMobilemessaging.saveInstallation(Installation(isPushRegistrationEnabled: false));
+Installation installation = await InfobipMobilemessaging.getInstallation();
+installation.isPushRegistrationEnabled = false;
+InfobipMobilemessaging.saveInstallation(installation);
 ```
 
 ### Setting installation as primary
-Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
+Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed, you might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
 ```dart
-InfobipMobilemessaging.saveInstallation(Installation(isPrimaryDevice: true));
+Installation installation = await InfobipMobilemessaging.getInstallation();
+installation.isPrimaryDevice = false;
+InfobipMobilemessaging.saveInstallation(installation);
 ```
 
 You can set/reset primary setting for any other installation of a current user:
@@ -45,6 +52,19 @@ You can set/reset primary setting for any other installation of a current user:
 var pushRegId = '< Push Registration ID of another installation >';
 InfobipMobilemessaging.setInstallationAsPrimary(InstallationPrimary(pushRegistrationId: pushRegId, primary: true));
 ```
+### Custom Attributes
+
+An `Installation` can have custom attributes the same way as `User` does, so that you would be able to reach only specific installation of a user.
+
+```dart
+Installation installation = await InfobipMobilemessaging.getInstallation();
+installation.customAttributes = {'OneTimePassword': true};
+InfobipMobilemessaging.saveInstallation(installation);
+```
+
+These custom attributes can be seen under push destination on portal:
+
+<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
 
 ## User
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
@@ -91,8 +111,8 @@ InfobipMobilemessaging.depersonalize();
 
 You also can depersonalize any installation that is personalized with the current user:
 ```dart
-var pushRegId: String = < push reg id of another installation of user >
-InfobipMobilemessaging.depersonalizeInstallation(pushRegId)
+var pushRegId: String = < push reg id of another installation of user >;
+InfobipMobilemessaging.depersonalizeInstallation(pushRegId);
 ```
 
 **Q: When should I log out my users?**
@@ -121,3 +141,53 @@ var user = UserData(
     birthday: '1968-02-10');
 InfobipMobilemessaging.saveUser(user);
 ```
+
+### Custom attributes
+
+Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number` (converted all to `Decimal number` type), `boolean`, `date`, `datetime` or `list of objects` data type. SDK allows both getting and setting these custom attributes.
+
+Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well that can be visible on web.
+
+```dart
+User user = {
+    customAttributes: {
+      'alList': [
+        {
+          'alDate': '2021-10-11',
+          'alWhole': 2,
+          'alString': 'someAnotherString',
+          'alBoolean': true,
+          'alDecimal': 0.66
+        }
+      ]
+    }};
+
+InfobipMobilemessagine.saveUser(user);
+```
+
+With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
+<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+
+#### List of objects
+Detailed description on what list of objects is, some common use cases and how to set it on web are provided [here](https://www.infobip.com/docs/people/lists).
+Mobile implementation specifics:
+- as provided in the upper example of updating custom attributes, list of objects can be set as a custom attribute, but this type is more complex
+- list of objects needs to be created on web
+- it needs to have the same structure as on web when it's provided from SDK, otherwise error will be returned as an error response
+- supported types are: `string`, `number`, `boolean`, `date` and `datetime`
+
+### Tags
+
+You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
+
+```dart
+User user = {
+    tags: ["Promotions", "Transactions"]
+};
+
+InfobipMobilemessaging.saveUser(user);
+```
+
+Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
+
+<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
