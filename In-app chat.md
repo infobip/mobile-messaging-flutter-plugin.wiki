@@ -9,6 +9,8 @@
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
+- [Changing localization](#changing-localization)
+- [Sending Contextual Data](#sending-contextual-data)
 
 # Intro
 To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
@@ -116,5 +118,25 @@ MobileMessaging SDK automatically resets the counter to 0 whenever user opens th
 ```dart
 InfobipMobilemessaging.resetMessageCounter();
 ```
-
 You can register to event `inAppChat.unreadMessageCounterUpdated`, in order to get updates of the counter in runtime.
+
+# Changing localization
+The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es".
+```dart
+InfobipMobilemessaging.setLanguage("es");
+```
+
+# Sending Contextual Data
+It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be 
+already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to 
+the conversationId and accountId internally.
+
+There are two parameters:
+1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
+2. And optionally, an "all multithread strategy" that can be left empty, and will use `false` (ACTIVE) as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget (with 
+   `false`), or to "ALL" non closed conversations for the widget (with `true`).
+
+Usage:
+```dart
+InfobipMobilemessaging.sendContextualData("{ exampleKey: 'InAppChat Metadata Value Example' }", false); 
+```
