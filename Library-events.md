@@ -14,15 +14,15 @@ where `<event name>` is the name of event listed in the table.
 
 | Event name | Event data | Description |
 | --- | --- | --- |
-| `messageReceived` | message object | Occurs when new message arrives, see separate section for all available message fields |
-| `notificationTapped` | message object | Occurs when notification is tapped. |
-| `tokenReceived` | Cloud token | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string.|
-| `registrationUpdated` | Infobip internal ID | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.|
-| `actionTapped` | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response. |
-| `installationUpdated` | installation | Occurs when save request to the server is successfully sent. |
-| `userUpdated` | user | Occurs when save request to the server is successfully sent. |
-| `personalized` | | Occurs when request for personalization is successfully sent to the server. |
-| `depersonalized` | | Occurs when request for depersonalization is successfully sent to the server. |
+| `MESSAGE_RECEIVED` | message object | Occurs when new message arrives, see separate section for all available message fields |
+| `NOTIFICATION_TAPPED` | message object | Occurs when notification is tapped. |
+| `TOKEN_RECEIVED` | Cloud token | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string.|
+| `REGISTRATION_UPDATED` | Infobip internal ID | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.|
+| `NOTIFICATION_ACTION_TAPPED` | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response. |
+| `INSTALLATION_UPDATED` | installation | Occurs when save request to the server is successfully sent. |
+| `USER_UPDATED` | user | Occurs when save request to the server is successfully sent. |
+| `PERSONALIZED` | | Occurs when request for personalization is successfully sent to the server. |
+| `DEPERSONALIZED` | | Occurs when request for depersonalization is successfully sent to the server. |
 
 
 Supported `message` object fields are described below:

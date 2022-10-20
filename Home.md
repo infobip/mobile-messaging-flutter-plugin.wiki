@@ -6,12 +6,13 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 * [Library events](Library-events)
 * [User profile](User-profile)
-    - [Users and installations](Users-and-installations)
-    - [Events](Events)
+  - [Users and installations](Users-and-installations)
+  - [Events](Events)
 * Messages and notifications management
-    - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
-    - [Interactive notifications](Interactive-notifications)
-    - [In-app notifications](In-app-notifications)
+  - [Message storage](Message-storage)
+  - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
+  - [Interactive notifications](Interactive-notifications)
+  - [In-app notifications](In-app-notifications)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
 
@@ -19,5 +20,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 * [How to start Example app](How-to-start-Example-app)
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
-* [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
 * [How to enable logging on iOS](How-to-enable-logging-on-iOS)
+* [How to define specific action on notification or in-app primary button tap(open url, deeplink)](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink))
+* [How to use "deeplink" to land user to a particular app page?](How-to-use-"deeplink"-to-land-user-to-a-particular-app-page%3F)

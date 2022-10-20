@@ -5,7 +5,7 @@ Events are an integration point for our "Moments" engagement platform. They allo
 Find more info on [Infobip docs](https://www.infobip.com/docs/people/events).
 
 ## Standard events
-Standard events are enabled for all the Moments users who have Mobile SDK implemented in their mobile app, and you don’t need to perform any additional actions to be able to track them.
+Standard events are enabled for all the Moments users who have Mobile SDK implemented in their mobile app, and you don’t need to perform any additional actions to be able to track them. 
 List of standard events:
 1. Personalize
 2. Depersonalize
@@ -41,7 +41,7 @@ In order to send the event to the server, you have two options to choose from:
     InfobipMobilemessaging.submitEventImmediately(event);
     ```
 
-   in this case you have to handle possible connection or server errors, do retries yourself.
+    in this case you have to handle possible connection or server errors, do retries yourself.
 
 2. Using `submitEvent` API without the callback argument:
     ```dart
