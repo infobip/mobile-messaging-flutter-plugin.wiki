@@ -22,4 +22,5 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
 * [How to enable logging on iOS](How-to-enable-logging-on-iOS)
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink))
-* [How to use "deeplink" to land user to a particular app page?](How-to-use-"deeplink"-to-land-user-to-a-particular-app-page%3F)
+* [How to use "deeplink" to land user to a particular app page?](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
+* [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
