@@ -19,4 +19,5 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 * [How to start Example app](How-to-start-Example-app)
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
+* [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
 * [How to enable logging on iOS](How-to-enable-logging-on-iOS)
