@@ -4,13 +4,13 @@
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
-- [In-app chat view usage as React component](#in-app-chat-view-usage-as-react-component)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
+- [Multiple chat threads](#multiple-chat-threads)
 
 # Intro
 To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
@@ -127,9 +127,7 @@ InfobipMobilemessaging.setLanguage("es");
 ```
 
 # Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be 
-already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to 
-the conversationId and accountId internally.
+It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to the conversationId and accountId internally.
 
 There are two parameters:
 1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
@@ -140,3 +138,19 @@ Usage:
 ```dart
 InfobipMobilemessaging.sendContextualData("{ exampleKey: 'InAppChat Metadata Value Example' }", false); 
 ```
+
+# Multiple chat threads
+
+Default [LiveChat widget](https://portal.infobip.com/apps/livechat/widgets) works with single chat thread, one customer can only have one single open conversation. But the [LiveChat widget settings page](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) offers option to enable multiple chat threads.
+
+<center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
+
+When the setting above is enabled, the InAppChat UI will automatically offer in mobile:
+
+- A list (initially empty) of all the unsolved conversation threads the user has opened.
+- A button to "Start new chat" thread.
+- A navigation to each specific conversation thread, to open particular chat view tap on conversation thread in the list.
+
+<center><img src="images/InAppChatThreadsList.png" alt="Threads list" height="400"></center>
+
+The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side.
