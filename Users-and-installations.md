@@ -17,7 +17,7 @@
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
 
-<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
 
 * `Installation` is a specific installation of your application. You can see it as `Mobile App Messaging (Push Notifications)` destination under "Contact Information" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
@@ -64,7 +64,7 @@ InfobipMobilemessaging.saveInstallation(installation);
 
 These custom attributes can be seen under push destination on portal:
 
-<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
+<center><img src="images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
 
 ## User
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
@@ -120,7 +120,7 @@ InfobipMobilemessaging.depersonalizeInstallation(pushRegId);
 * you leverage user attributes functionality
 * your application has "log out"/"sign out" feature
 * you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
-* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enabling-disabling-push-registration))
+* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enablingdisabling-push-registration))
 
 #### Personalize with force depersonalization
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
@@ -166,7 +166,7 @@ InfobipMobilemessagine.saveUser(user);
 ```
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
-<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+<center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
 
 #### List of objects
 Detailed description on what list of objects is, some common use cases and how to set it on web are provided [here](https://www.infobip.com/docs/people/lists).
@@ -190,4 +190,4 @@ InfobipMobilemessaging.saveUser(user);
 
 Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
 
-<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
+<center><img src="images/BroadcastByTag.png" alt="Broadcast by tag"/></center>

@@ -30,7 +30,7 @@ Message message = await InfobipMobilemessaging.defaultMessageStorage().find(mess
 /**
  * Deletes all messages
  */
-InfobipMobilemessaging.defaultMessageStorage().deleteAll();
+await InfobipMobilemessaging.defaultMessageStorage().deleteAll();
 
 /**
  * Deletes a messaging with the provided message id
