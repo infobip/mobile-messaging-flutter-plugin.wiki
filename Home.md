@@ -2,6 +2,11 @@
 
 Mobile Messaging SDK is designed and developed to easily enable push notification channel in your mobile application. In almost no time of implementation you get push notification in your application and access to the features of [Infobip IP Messaging Platform](https://portal.infobip.com).
 
+## Getting started guides
+* [Quick start guide](https://github.com/infobip/mobile-messaging-flutter-plugin#quick-start-guide)
+* [Example application guide](How-to-start-Example-app)
+* [Migration Guides](Migration-Guides)
+
 ## Features and APIs
 
 * [Library events](Library-events)
@@ -15,12 +20,13 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [In-app notifications](In-app-notifications)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
+* [Migration Guides](Migration-Guides)
 
 ## FAQ
 
-* [How to start Example app](How-to-start-Example-app)
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
 * [How to enable logging on iOS](How-to-enable-logging-on-iOS)
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink))
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
 * [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
+* [Android 13 notification permission handling](Android-13-Notification-Permission-Handling.md)

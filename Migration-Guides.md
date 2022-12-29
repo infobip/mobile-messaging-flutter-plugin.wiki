@@ -1,0 +1,2 @@
+## Migration from `0.8.x` to `0.9.x`
+Added option to register to `POST_NOTIFICATIONS` [permission for Android 13](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Android-13-Notification-Permission-Handling). 
