@@ -8,7 +8,7 @@
 Every installation of mobile app generates new push registration ID. This ID should be connected to unique person ID when authorize/register/log in API call is made from the mobile app towards your backend.
 
 ### Most common Personalization flow implementation
-1. Subscribe to [`REGISTRATION_UPDATED` event](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Library-events) and wait for its invocation -> that's the time when library gets connected to Infobip's backend (push registration ID is generated)
+1. Subscribe to [`registrationUpdated` event](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Library-events) and wait for its invocation -> that's the time when library gets connected to Infobip's backend (push registration ID is generated)
 2. When **registration** / **log in** happens -> implement `personalize(forceDepersonalize = true)` call, if unique ID has changed, over [mobile app](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#personalize-with-force-depersonalization) or [backend API](https://www.infobip.com/docs/api#customer-engagement/people/personalize-push-instance). 
 3. When **log out** happens -> implement depersonalize call over [mobile app](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#depersonalization) or [backend API](https://www.infobip.com/docs/api#customer-engagement/people/depersonalize-push-instance). 
 4. If app has **user sessions**, your business case might be to either:

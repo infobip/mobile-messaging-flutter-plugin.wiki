@@ -86,7 +86,7 @@ Mobile Messaging Plugin has `notificationTapped` event, which will be sent when 
 
 ```dart
 InfobipMobilemessaging.on(
-    LibraryEvent.NOTIFICATION_TAPPED,
+    LibraryEvent.notificationTapped,
     (Message message) => {
           if (message.chat) {print('Chat message tapped')}
         });
@@ -118,7 +118,7 @@ MobileMessaging SDK automatically resets the counter to 0 whenever user opens th
 ```dart
 InfobipMobilemessaging.resetMessageCounter();
 ```
-You can register to event `inAppChat.unreadMessageCounterUpdated`, in order to get updates of the counter in runtime.
+You can register to the event `unreadMessageCounterUpdated` with `inAppChat.unreadMessageCounterUpdated` value, in order to get updates of the counter in runtime.
 
 # Changing localization
 The predefined messages prompted within the In-app chat (such as status updates, button titles, input field prompt) by default are localized using system locale setting, but can be easily changed providing your locale string with the following formats: "es_ES", "es-ES", "es".
