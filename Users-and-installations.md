@@ -93,11 +93,12 @@ InfobipMobilemessaging.saveUser(user);
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
 ```dart
-val user = UserIdentity(
+var user = UserIdentity(
     phones: ['79210000000'],
     emails: ['john.doe@infobip.com'],
     externalUserId: 'extID');
-InfobipMobilemessaging.personalize(user, userAttributes: null, forceDepersonalize: false);
+var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: null, forceDepersonalize: false);
+InfobipMobilemessaging.personalize(personalizeContext);
 ```
 
 #### External User ID
@@ -125,11 +126,12 @@ InfobipMobilemessaging.depersonalizeInstallation(pushRegId);
 #### Personalize with force depersonalization
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, provide a special argument `forceDepersonalize`:
 ```dart
-val user = UserIdentity(
+var user = UserIdentity(
     phones: ['79210000000'],
     emails: ['john.doe@infobip.com'],
     externalUserId: 'extID');
-InfobipMobilemessaging.personalize(user, userAttributes: null, forceDepersonalize: true);
+var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: null, forceDepersonalize: true);
+InfobipMobilemessaging.personalize(personalizeContext);
 ```
 
 ### Standard attributes
