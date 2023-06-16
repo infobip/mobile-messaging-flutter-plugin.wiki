@@ -1,6 +1,7 @@
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
 - [Intro](#intro)
+- [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
@@ -15,7 +16,16 @@
 - [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
 
 # Intro
-To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
+
+In-app chat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) and that's why Mobile Messaging should be included into your application and properly configured. In-app chat requires from you a careful setup, both in your mobile app and in Infobip's portal. The following steps must be prepared in order to ensure the chat communication:
+
+1. Include and setup [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) plugin in your application. If you haven't already, please follow its [Quick start guide](https://github.com/infobip/mobile-messaging-flutter-plugin#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID) in your device, you'll be able to successfully connect to In-app chat in the next steps.
+
+
+2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [link](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you created in step 1 to the widget configuration.
+
+
+3. Setup In-app chat for [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) plugin, put `inAppChatEnabled: true` in configuration:
 ```dart
 InfobipMobilemessaging.init(Configuration(
         ...
@@ -23,7 +33,6 @@ InfobipMobilemessaging.init(Configuration(
         ...
 ));
 ```
-Fully setup in-app chat you can find in Example app [How-to-start-Example-app](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
 
 # Display In-app chat view
 By default in-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.

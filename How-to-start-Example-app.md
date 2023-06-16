@@ -1,20 +1,48 @@
-For Mobile Messaging Plugin we've provided an [Example app](https://github.com/infobip/mobile-messaging-flutter-plugin/tree/main/example), which can be easily setup and started with your credentials:
-1. Clone plugin repository and navigate to the project folder
-2. Run `flutter pub get` to install dependencies
-3. Provide your [application code](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) in `/example/lib/main.dart` file:
+For Mobile Messaging Plugin we've provided an [Example app](https://github.com/infobip/mobile-messaging-flutter-plugin/tree/main/example), which can be easily setup and started with your credentials.
+
+# How to run example application
+
+## Prepare application configuration in portal
+As the first step, you will need to have an [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) set up in [Infobip Portal](https://portal.infobip.com/push/applications) for your account. If you already have it, then you can skip this section, otherwise:
+
+### Android
+1. Prepare your [Firebase Cloud Messaging](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get `google-services.json` file and Server API Key.
+2. Prepare your Infobip account to get your `application code`:
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip portal.
+    2. Navigate to your Application where you will get the `application code`.
+    3. Mark the "Available on Android" checkbox.
+    4. Insert previously obtained FCM Server Key (Server API Key).
+
+    <center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/FCMAppSetup.png" alt="CUP Settings Android"/></center>
+
+### iOS
+1. Prepare your App ID, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)).
+2. Prepare your Infobip account to get your `application code`:
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip Push portal.
+    2. Navigate to your Application where you will get the `application code`.
+    3. Mark the "Available on iOS" checkbox.
+    4. Click on "UPLOAD" under "APNS Certificates" and locate the .p12 certificate you exported from your Keychain earlier.
+
+    <center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/CUPCertificate.png?raw=true" alt="CUP Settings iOS"/></center>
+
+## Run example application
+
+1. Clone plugin repository and navigate to the project folder.
+2. Run `flutter pub get` to install dependencies.
+3. Provide your `application code` from previous step in `/example/lib/main.dart` file:
 ```dart
 await InfobipMobilemessaging.init(
   Configuration(
     applicationCode: "Your Application Code",
 ```
 
-## Android setup
+### Android
 
- 1. Uncomment `apply plugin: 'com.google.gms.google-services'` at the end of your `android/app/build.gradle` in order to apply [Google Services Gradle Plugin](https://developers.google.com/android/guides/google-services-plugin)
- 2. Setup Firebase for your project if it's not configured yet and add Firebase configuration file (google-services.json) to the app as described in <a href="https://firebase.google.com/docs/android/setup#add-config-file" target="_blank">`Firebase documentation`</a>. Usually it needs to be added into `android/app` folder.
+1. Uncomment `apply plugin: 'com.google.gms.google-services'` at the end of your `example/android/app/build.gradle` in order to apply [Google Services Gradle Plugin](https://developers.google.com/android/guides/google-services-plugin).
+2. Add `google-services.json` you obtained in previous step to the `example/android/app` folder as described in <a href="https://firebase.google.com/docs/android/setup#add-config-file" target="_blank">`Firebase documentation`</a>.
 
-## iOS setup
+### iOS
 
-To complete setup for iOS you need to open install Cocoapod dependencies - run `cd Example/ios` & `pod update` to install them. Then open the project in the XCode and select your development team for signing the app for `Example` target: 
+To complete setup for iOS you need to open install Cocoapod dependencies - run `cd example/ios` & `pod update` to install them. Then open the project in the XCode and select your development team for signing the app for `Example` target: 
 
 ![](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/xCodeExampleSigning.png)
