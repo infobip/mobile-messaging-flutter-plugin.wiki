@@ -88,17 +88,45 @@ var user = UserData(
     phones: ['79210000000'],
     emails: ['john.doe@infobip.com'],
     externalUserId: 'extID');
-InfobipMobilemessaging.saveUser(user);
+try {
+    InfobipMobilemessaging.saveUser(user);
+} catch (e) {
+    //check the error
+}
 ```
 
-Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile. If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
+Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error in case you provided already existing Phone number, Email or External User Id that are already taken by another existing user profile, in other words, installation with particular phone/email/externalUserId personalized with a user profile, you can find them at [Server errors](Server-errors). If you really want to personalize the app installation with another existing user, i.e. merge current user with another one, please use our Personalize API:
 ```dart
 var user = UserIdentity(
     phones: ['79210000000'],
     emails: ['john.doe@infobip.com'],
     externalUserId: 'extID');
 var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: null, forceDepersonalize: false);
-InfobipMobilemessaging.personalize(personalizeContext);
+try {
+    InfobipMobilemessaging.personalize(personalizeContext);
+} catch (e) {
+    switch (e.code) {
+      case 'PHONE_INVALID':
+        {
+          //the phone provided was not recognized as a valid one
+        }
+        break;
+      case 'EMAIL_INVALID':
+        {
+          //the email provided was not recognized as a valid one
+        }
+        break;
+      case 'AMBIGUOUS_PERSONALIZE_CANDIDATES':
+        {
+          //several People profiles satisfy supplied user identity, check at Customer Portal
+        }
+        break;
+      default:
+        {
+          log('MobileMessaging: error is $e');
+        }
+    }
+}
 ```
 
 #### External User ID
@@ -131,7 +159,11 @@ var user = UserIdentity(
     emails: ['john.doe@infobip.com'],
     externalUserId: 'extID');
 var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: null, forceDepersonalize: true);
-InfobipMobilemessaging.personalize(personalizeContext);
+try {
+    await InfobipMobilemessaging.personalize(personalizeContext);
+} catch (e) {
+    //check the error
+}
 ```
 
 ### Standard attributes
@@ -141,7 +173,11 @@ var user = UserData(
     firstName: 'John',
     lastName: 'Doe',
     birthday: '1968-02-10');
-InfobipMobilemessaging.saveUser(user);
+try {
+    await InfobipMobilemessaging.saveUser(user);
+} catch (e) {
+    //check the error
+}
 ```
 
 ### Custom attributes

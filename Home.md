@@ -10,9 +10,11 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Features and APIs
 
 * [Library events](Library-events)
+* [Server errors](Server-errors)
 * [User profile](User-profile)
   - [Users and installations](Users-and-installations)
   - [Events](Events)
+  - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
 * Messages and notifications management
   - [Message storage](Message-storage)
   - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
@@ -29,4 +31,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink))
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
 * [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
-* [Android 13 notification permission handling](Android-13-Notification-Permission-Handling.md)
+* [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
