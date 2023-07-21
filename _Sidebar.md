@@ -13,6 +13,7 @@
   - [In-app notifications](In-app-notifications)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
+* [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration Guides](Migration-Guides)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki#faq)

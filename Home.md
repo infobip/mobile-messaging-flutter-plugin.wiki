@@ -22,6 +22,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [In-app notifications](In-app-notifications)
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
+* [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration Guides](Migration-Guides)
 
 ## FAQ

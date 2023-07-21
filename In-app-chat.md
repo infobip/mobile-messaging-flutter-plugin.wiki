@@ -13,6 +13,7 @@
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
+- [Chat and push notifications](#chat-and-push-notifications)
 - [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
 
 # Intro
@@ -177,7 +178,7 @@ The authentication will use a unique identifier for your user, that can be an em
 
 Mobile messaging provides `setJwt()` method to give In-app chat the ability to authenticate users. In Android, provided JWT can be used multiple times during In-app chat lifetime, due to various 
 events like screen orientation change, internet re-connection and others. <b>You must ensure JWT expiration time is more than In-app chat lifetime</b>.
-```js
+```dart
 /*
 1 - The customer authenticate in your system, and you recognise his/her unique identifier
 2 - You call personalise (InfobipMobilemessaging.personalize()) with this unique identifier (and optionally, with other attributes such as first name, second name, etc)
@@ -186,4 +187,22 @@ events like screen orientation change, internet re-connection and others. <b>You
 
 InfobipMobilemessaging.setJwt("your JWT");
 InfobipMobilemessaging.showChat();
+```
+
+# Chat and push notifications
+
+InAppChat decides automatically when to send push notifications for incoming messages events based on the following rules:
+* If Chat is not loaded/disconnected => Push notifications will be sent
+* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be sent
+* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be sent
+
+Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control its connection. You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
+
+```dart
+InfobipMobilemessaging.showChat();
+// Hide the chat, e.g., by displaying a new modal on top of it
+InfobipMobilemessaging.stopConnection();
+// Push notifications for new message events will start coming to the device
+// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
+InfobipMobilemessaging.restartConnection();
 ```
