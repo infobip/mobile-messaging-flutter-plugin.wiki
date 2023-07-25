@@ -191,12 +191,14 @@ InfobipMobilemessaging.showChat();
 
 # Chat and push notifications
 
-InAppChat decides automatically when to send push notifications for incoming messages events based on the following rules:
-* If Chat is not loaded/disconnected => Push notifications will be sent
-* If your app is in the background or a device is locked regardless of its connection status => Push notifications will be sent
-* If the app is in the foreground and chat is loaded/connected => Push notification will NOT be sent
+In-app chat decides automatically when to send push notifications for incoming messages events based on the following rules:
+* If In-app chat is not loaded/disconnected => push notifications will be sent.
+* If your app is in the background or a device is locked regardless of its connection status => push notifications will be sent.
+* If the app is in the foreground and In-app chat is loaded/connected => push notification will NOT be sent.
 
-Given the fact that a chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control its connection. You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
+In Android In-app chat connection is established and stopped based on component [lifecycle](https://developer.android.com/topic/libraries/architecture/lifecycle#lc). Chat connection is active only when [`Lifecycle.State`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State) is at least [`Lifecycle.State.STARTED`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State#STARTED). Chat connection is stopped when [`Lifecycle.State`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State) is below [`Lifecycle.State.STARTED`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State#STARTED).
+
+In iOS chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control its connection. You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
 
 ```dart
 InfobipMobilemessaging.showChat();
