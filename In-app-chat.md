@@ -54,44 +54,114 @@ InfobipMobilemessaging.showChat(shouldBePresentedModallyIOS: true);
 ```
 
 # Customize In-app chat view
+You can define your own custom appearance for chat view: It is part of `Configuration` object passed to `InfobipMobilemessaging.init()`. If it is undefined, its settings will be taken from web widget configuration (as defined in Infobip Portal).
+We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app).
 
-You can define your own custom appearance for chat view. If it's not defined, these settings will be setup from web widget configuration from Infobip Portal.
+## Common 
+
+- `toolbarTitle` (String) -- title for the top bar
+
+- `toolbarTitleColor` (String) -- in hex format, color of top bar title text
+
+- `toolbarTintColor` (String) --  in hex format, tint color of top bar
+
+- `toolbarBackgroundColor` (String) -- in hex format, background of top bar
+
+- `sendButtonTintColor` (String) -- in hex format, tint color of chat input send button
+
+- `chatBackgroundColor` (String) --  in hex format, chat background color
+
+- `noConnectionAlertTextColor` (String) -- in hex format, text color at no internet connection alert
+
+- `noConnectionAlertBackgroundColor` (String) --  in hex format, background color in no internet connection alert
+
+- `chatInputPlaceholderColor` (String) --  in hex format, color of chat input placeholder
+
+- `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
+
+- `chatInputBackgroundColor` (String) --  in hex format, background color of chat input
+
+- `sendButtonIcon` (String) --  path to file, icon which represent send button in chat input
+
+- `attachmentButtonIcon` (String) --  path to file, icon which represent add attachment button in chat input
+
+- `chatInputSeparatorVisible` (Bool) --  controls visibility of separator line between chat and chat input
 
 ## iOS
 
-* `title` (String) - title for the top bar
-* `sendButtonColor` (String) - in hex format, tint color for Send button
-* `navigationBarItemsColor` (String) - in hex format, tint color of top bar
-* `navigationBarColor` (String) - in hex format, color of top bar
-* `navigationBarTitleColor` (String) - in hex format, color of title of top bar
+- `attachmentPreviewBarsColor` (String) -- in hex format, changes color of background and navigation bar when previewing an attachment
 
-```dart
-InfobipMobilemessaging.setupiOSChatSettings(IOSChatSettings(
-    title: 'Chat Title',
-    sendButtonColor: '#FF0000',
-    navigationBarItemsColor: '#FF0000',
-    navigationBarColor: '#FFFF00',
-    navigationBarTitleColor: '#FF0000',
-));
-```
+- `attachmentPreviewItemsColor`  (Double) -- in hex format, changes tint color of loading indicator and error alert when previewing an attachment
+
+- `textContainerTopMargin`  (Double) -- top margin of text container
+
+- `textContainerLeftPadding` (Double) -- left padding of text container
+
+- `textContainerCornerRadius` (Double) -- corner radius of text container
+
+- `textViewTopMargin` (Double) -- text view top margin
+
+- `placeholderHeight` (Double) -- height of placeholder
+
+- `placeholderSideMargin` (Double) -- placeholder left and right margins
+
+- `buttonHeight` (Double) -- height of chat input buttons
+
+- `buttonTouchableOverlap` (Double) -- change touchable area of a send button
+
+- `buttonRightMargin` (Double) -- right margin of a send button
+
+- `utilityButtonWidth` (Double) -- width of an attachment button
+
+- `utilityButtonBottomMargin` (Double) -- bottom margin of an attachment button
+
+- `initialHeight` (Double) -- initial height of a chat input
+
+- `mainFont` (String) -- font name without extension, changes text font in:  placeholder, chat input, and no connection alert  views
+
+- `charCountFont` (String) -- font name without extension, changes text font in character counter view
+
 ## Android
-You will need to add `IB_AppTheme.Chat` in `styles.xml`, announcing colors in `colors.xml`.
-```xml
-    <style name="IB_AppTheme.Chat">
-        <item name="colorPrimary">@color/primaryColor</item> <!-- color of toolbar background and send chat button tint -->
-        <item name="colorPrimaryDark">@color/primaryLightColor</item> <!-- color of status / notification bar -->
-        <item name="colorControlNormal">@color/primaryDarkColor</item> <!-- color of navigation icon in toolbar -->
-        <item name="titleTextColor">@color/primaryTextColor</item> <!-- color of toolbar title text -->
-    </style>
-```
 
-To customize title add `ib_chat_view_title` to `strings.xml`
-```xml
-<resources>
-    ...
-    <string name="ib_chat_view_title">My Chat Title</string>
-</resources>
-```
+- `chatNavigationIconTint` (String) -- in hex format, color of a navigation icon
+
+- `chatSubtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
+
+- `chatInputTextColor` (String) -- in hex format, color of text in input field
+
+- `chatProgressBarColor` (String) -- in hex format, color of a loading indicator
+
+- `chatInputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
+
+- `chatInputSendIconTint` (String) -- in hex format, color of the send icon in the input view
+
+- `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
+
+- `chatInputHintText` (String) -- text of a chat input placeholder
+
+- `chatSubtitleText;` (String) -- text of the top bar subtitle
+
+- `chatSubtitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
+
+- `chatSubtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
+
+- `chatTitleCentered` (Bool) -- whether the top bar title should be centered horizontally
+
+- `chatInputTextAppearance` (String) -- id of text appearance from android styles used for a chat input text
+
+- `chatNetworkConnectionErrorTextAppearanceRes` (String) -- id of text appearance from android styles used for a no connection alert
+
+- `chatNetworkConnectionErrorText` (String) -- text of a no connection alert
+
+- `chatNavigationIcon` (String) -- path to file, top bar navigation icon
+
+- `chatStatusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
+
+- `chatTitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar title
+
+- `chatStatusBarBackgroundColor` (String) -- in hex format, color of the status bar
+
+Note: Same style can be achieved in an xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
 
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
