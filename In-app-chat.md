@@ -5,6 +5,7 @@
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
+- [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
@@ -133,7 +134,15 @@ We offer an example on chat customization in the [example application](https://g
 
 - `chatInputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
 
+- `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
+
+- `chatInputAttachmentBackgroundDrawable` (String) -- path to file, icon which is used as background for attachment button in chat input
+
 - `chatInputSendIconTint` (String) -- in hex format, color of the send icon in the input view
+
+- `chatInputSendBackgroundColor` (String) -- in hex format, background color of the send icon in the input view
+
+- `chatInputSendBackgroundDrawable` (String) -- path to file, icon which is used as background for send button in chat input
 
 - `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
 
@@ -172,6 +181,30 @@ InfobipMobilemessaging.on(
     (Message message) => {
           if (message.chat) {print('Chat message tapped')}
         });
+```
+
+## In-app chat events
+
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Library-events) plus following chat specific events:
+All In-app chat events are currently supported only in Android.
+
+| Event | Parameters | Description |
+| --- | --- | --- |
+| `unreadMessageCounterUpdated` | Unread messages count | Triggered when number of unread messages is changed. |
+| `chatViewStateChanged` | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
+| `chatConfigurationSynced` |  | Triggered when chat configuration is synchronized. (Note: Android only) |
+| `chatLivechatRegistrationIdUpdated` | Livechat registration id | Triggered when livechat registration id is updated. (Note: Android only) |
+
+Library events can be subscribed on using the following code snippet:
+
+```dart
+import 'package:infobip_mobilemessaging/models/library_event.dart';
+
+InfobipMobilemessaging.on(
+    LibraryEvent.'<event name>',
+    (event) => {
+        print('Event received: ' + event.toString());
+    });
 ```
 
 # Sending attachments

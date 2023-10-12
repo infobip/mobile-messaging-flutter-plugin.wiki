@@ -1,3 +1,40 @@
+* [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
+* [Migration from `1.3.x` to `1.4.x`](#migration-from-13x-to-14x)
+* [Migration from `0.8.x` to `0.9.x`](#migration-from-08x-to-09x)
+
+## Migration from `1.x` to `2.x`
+
+### Changes for the WebRTCUI
+
+Because the major release of Infobip WebRTC SDK 2.0, content and setup exclusive of [Infobip WebRTC SDK 1.x will be deprecated](https://www.infobip.com/docs/voice-and-video/webrtc#set-up-web-and-in-app-calls) on 31/10/2023. The previous WebRTC application you used must be replaced with two new separate models: [WebRTC Application](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) and WebRTC Push Configuration.
+
+To enable calls you need to set up [WebRTC Push `configurationId`](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/webrtc-calls-and-ui#configuration-setup) and pass it to the
+`configuration` object instead of deprecated `applicationId`.
+
+Replace old configuration:
+
+```dart
+Configuration(
+    ...
+    webRTCUI: WebRTCUI(
+      applicationId: 'your webrtc application id'
+    )
+    ...
+));
+```
+
+with new:
+
+```dart
+Configuration(
+    ...
+    webRTCUI: WebRTCUI(
+      configurationId: 'Your WebRTC Push configuration id'
+    )
+    ...
+));
+```
+
 ## Migration from `1.3.x` to `1.4.x`
 
 If you used customization previously, you will need to replace:
