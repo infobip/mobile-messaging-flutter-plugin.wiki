@@ -5,6 +5,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-flutter-plugin#quick-start-guide)
 * [Example application guide](How-to-start-Example-app)
+* [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration Guides](Migration-Guides)
 
 ## Features and APIs
