@@ -1,6 +1,11 @@
+* [Migration from `3.0.x` to `4.0.x`](#migration-from-30x-to-40x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
 * [Migration from `1.3.x` to `1.4.x`](#migration-from-13x-to-14x)
 * [Migration from `0.8.x` to `0.9.x`](#migration-from-08x-to-09x)
+
+## Migration from `3.0.x` to `4.0.x`
+
+From this version we've added support for [Full-featured In-App notifications](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/In-app-notifications#full-featured-in-app-notifications).
 
 ## Migration from `1.x` to `2.x`
 
