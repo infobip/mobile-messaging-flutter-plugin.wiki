@@ -60,33 +60,24 @@ We offer an example on chat customization in the [example application](https://g
 
 ## Common 
 
-- `toolbarTitle` (String) -- title for the top bar
-
-- `toolbarTitleColor` (String) -- in hex format, color of top bar title text
-
-- `toolbarTintColor` (String) --  in hex format, tint color of top bar
-
-- `toolbarBackgroundColor` (String) -- in hex format, background of top bar
-
-- `sendButtonTintColor` (String) -- in hex format, tint color of chat input send button
-
-- `chatBackgroundColor` (String) --  in hex format, chat background color
-
-- `noConnectionAlertTextColor` (String) -- in hex format, text color at no internet connection alert
-
-- `noConnectionAlertBackgroundColor` (String) --  in hex format, background color in no internet connection alert
-
-- `chatInputPlaceholderColor` (String) --  in hex format, color of chat input placeholder
-
-- `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
-
-- `chatInputBackgroundColor` (String) --  in hex format, background color of chat input
-
-- `sendButtonIcon` (String) --  path to file, icon which represent send button in chat input
-
-- `attachmentButtonIcon` (String) --  path to file, icon which represent add attachment button in chat input
-
-- `chatInputSeparatorVisible` (Bool) --  controls visibility of separator line between chat and chat input
+- Top bar:
+  - `toolbarTitle` (String) -- title for the top bar
+  - `toolbarTitleColor` (String) -- in hex format, color of top bar title text
+  - `toolbarTintColor` (String) --  in hex format, tint color of top bar
+  - `toolbarBackgroundColor` (String) -- in hex format, background of top bar
+- Chat:
+  - `widgetTheme` (String) --  name of the Livechat widget theme, you can read more about [Livechat widget themes](#livechat-widget-theme)
+  - `chatBackgroundColor` (String) --  in hex format, chat background color
+  - `noConnectionAlertTextColor` (String) -- in hex format, text color at no internet connection alert
+  - `noConnectionAlertBackgroundColor` (String) --  in hex format, background color in no internet connection alert
+- Input:
+  - `chatInputSeparatorVisible` (Bool) --  controls visibility of separator line between chat and chat input
+  - `attachmentButtonIcon` (String) --  path to file, icon which represent add attachment button in chat input
+  - `sendButtonIcon` (String) --  path to file, icon which represent send button in chat input
+  - `sendButtonTintColor` (String) -- in hex format, tint color of chat input send button
+  - `chatInputPlaceholderColor` (String) --  in hex format, color of chat input placeholder
+  - `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
+  - `chatInputBackgroundColor` (String) --  in hex format, background color of chat input
 
 ## iOS
 
@@ -124,53 +115,45 @@ We offer an example on chat customization in the [example application](https://g
 
 ## Android
 
-- `chatNavigationIconTint` (String) -- in hex format, color of a navigation icon
-
-- `chatSubtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
-
-- `chatInputTextColor` (String) -- in hex format, color of text in input field
-
-- `chatProgressBarColor` (String) -- in hex format, color of a loading indicator
-
-- `chatInputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
-
-- `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
-
-- `chatInputAttachmentBackgroundDrawable` (String) -- path to file, icon which is used as background for attachment button in chat input
-
-- `chatInputSendIconTint` (String) -- in hex format, color of the send icon in the input view
-
-- `chatInputSendBackgroundColor` (String) -- in hex format, background color of the send icon in the input view
-
-- `chatInputSendBackgroundDrawable` (String) -- path to file, icon which is used as background for send button in chat input
-
-- `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
-
-- `chatInputHintText` (String) -- text of a chat input placeholder
-
-- `chatSubtitleText;` (String) -- text of the top bar subtitle
-
-- `chatSubtitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
-
-- `chatSubtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
-
-- `chatTitleCentered` (Bool) -- whether the top bar title should be centered horizontally
-
-- `chatInputTextAppearance` (String) -- id of text appearance from android styles used for a chat input text
-
-- `chatNetworkConnectionErrorTextAppearanceRes` (String) -- id of text appearance from android styles used for a no connection alert
-
-- `chatNetworkConnectionErrorText` (String) -- text of a no connection alert
-
-- `chatNavigationIcon` (String) -- path to file, top bar navigation icon
-
-- `chatStatusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
-
-- `chatTitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar title
-
-- `chatStatusBarBackgroundColor` (String) -- in hex format, color of the status bar
+- Status bar:
+  - `chatStatusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
+  - `chatStatusBarBackgroundColor` (String) -- in hex format, color of the status bar
+- Top bar:
+  - `chatNavigationIcon` (String) -- path to file, top bar navigation icon
+  - `chatNavigationIconTint` (String) -- in hex format, color of a navigation icon
+  - `chatSubtitleText;` (String) -- text of the top bar subtitle
+  - `chatSubtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
+  - `chatSubtitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
+  - `chatSubtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
+  - `chatTitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar title
+  - `chatTitleCentered` (Bool) -- whether the top bar title should be centered horizontally
+  - `chatMenuItemsIconTint` (String) -- in hex format, color of top bar menu items icon
+  - `chatMenuItemSaveAttachmentIcon` (String) -- path to file, top bar save menu item icon in attachment preview screen
+- Chat:
+  - `chatProgressBarColor` (String) -- in hex format, color of a loading indicator
+  - `chatNetworkConnectionErrorText` (String) -- text of a no connection alert
+  - `chatNetworkConnectionErrorTextAppearanceRes` (String) -- id of text appearance from android styles used for a no connection alert
+- Input:
+  - `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
+  - `chatInputHintText` (String) -- text of a chat input placeholder
+  - `chatInputTextColor` (String) -- in hex format, color of text in input field
+  - `chatInputTextAppearance` (String) -- id of text appearance from android styles used for a chat input text
+  - `chatInputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
+  - `chatInputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
+  - `chatInputAttachmentBackgroundDrawable` (String) -- path to file, icon which is used as background for attachment button in chat input
+  - `chatInputSendIconTint` (String) -- in hex format, color of the send icon in the input view
+  - `chatInputSendBackgroundColor` (String) -- in hex format, background color of the send icon in the input view
+  - `chatInputSendBackgroundDrawable` (String) -- path to file, icon which is used as background for send button in chat input
 
 Note: Same style can be achieved in an xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
+
+## Livechat widget theme
+
+Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
+
+To set Livechat theme in In-app chat you must:
+1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
+2. Once you know the names of your themes, you can use them in `Configuration`.
 
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
