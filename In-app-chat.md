@@ -16,6 +16,7 @@
 - [Authenticated chat](#authenticated-chat)
 - [Chat and push notifications](#chat-and-push-notifications)
 - [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
+- [Troubleshooting](#troubleshooting)
 
 # Intro
 
@@ -294,3 +295,24 @@ InfobipMobilemessaging.stopConnection();
 // When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
 InfobipMobilemessaging.restartConnection();
 ```
+
+# Troubleshooting
+
+If you face any issue using the chat, specially on the first time integration, we encourage to try your application code/certificates in our Example application, as this may give you a hint of potential mistakes. An example of the most common issues our integrators face:
+
+1. I get in the logs an error about no push registration id.
+
+Please re-check the [quick start guide](https://github.com/infobip/mobile-messaging-flutter-plugin#quick-start-guide) and the steps mentioned above. For iOS, specially [the part](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications) about the difference between Sandbox and Production environments, and how they need different p12 files uploaded to Infobip's web portal for Apple push notification's to work.
+
+2. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
+
+InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification is tapped, your app needs to recognise that event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Library-events). For this case, the event you are looking for is called 'notificationTapped'.
+
+3. The chat content appears blank, and the text input fields is disabled.
+
+There are many reasons for the chat not working: from incorrect codes/ids in your setup, to badly defined livechat widget in Infobip's web portal. Usually, the console logs (if you enabled debug logs in our SDK) will give you a hint of the issue, and re-checking this guide, or comparing with our Example, should be enough to successfully integrate InAppChat. But if the issue continues, don't exitate to contact our support or ask for help here in our repository's [Issues section](https://github.com/infobip/mobile-messaging-flutter-plugin/issues).
+
+4. I have all the setup correct, but the chat is still blank and disabled.
+
+Please confirm, within the security and authentication (last) section of your widget setup (in Infobip's web portal), if "Mobile app customer authentication - Authenticate users on mobile using JSON Web Token" is enabled. If you enabled it by mistake, disable it. If you want to authenticate mobile users, make sure you are sending a correct JSON Web Token (otherwise, similar to the point #1, the chat will remain disabled).
+
