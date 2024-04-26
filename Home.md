@@ -36,3 +36,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
 * [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
 * [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
+* [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
