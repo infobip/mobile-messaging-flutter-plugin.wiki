@@ -94,7 +94,7 @@ var user = UserData(
     externalUserId: 'extID');
 try {
     InfobipMobilemessaging.saveUser(user);
-} catch (e) {
+} on PlatformException catch (e) {
     //check the error
 }
 ```
@@ -109,7 +109,7 @@ var user = UserIdentity(
 var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: null, forceDepersonalize: false);
 try {
     InfobipMobilemessaging.personalize(personalizeContext);
-} catch (e) {
+} on PlatformException catch (e) {
     switch (e.code) {
       case 'PHONE_INVALID':
         {
@@ -145,7 +145,7 @@ InfobipMobilemessaging.depersonalize();
 
 You also can depersonalize any installation that is personalized with the current user:
 ```dart
-var pushRegId: String = < push reg id of another installation of user >;
+var pushRegId = '< push reg id of another installation of user >';
 InfobipMobilemessaging.depersonalizeInstallation(pushRegId);
 ```
 
@@ -166,7 +166,7 @@ var user = UserIdentity(
 var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: null, forceDepersonalize: true);
 try {
     await InfobipMobilemessaging.personalize(personalizeContext);
-} catch (e) {
+} on PlatformException catch (e) {
     //check the error
 }
 ```
@@ -180,7 +180,7 @@ var user = UserData(
     birthday: '1968-02-10');
 try {
     await InfobipMobilemessaging.saveUser(user);
-} catch (e) {
+} on PlatformException catch (e) {
     //check the error
 }
 ```

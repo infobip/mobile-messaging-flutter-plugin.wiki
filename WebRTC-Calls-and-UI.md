@@ -30,6 +30,12 @@ buildscript {
 ```
 See [`Example/android/build.gradle`](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/android/build.gradle).
 
+> ### Notice
+> For plugin version 6.0.0 onward and Plugin DSL approach, add to your app's `gradle.properties`:
+> ```groovy
+> withWebRTCUI=true
+> ```
+
 # Quick start guide iOS
 
 1. Make sure you have [setup the core of Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/README.md) and that you are able to successfully receive push registration Ids (the console debug logs will give you a hint about it). 

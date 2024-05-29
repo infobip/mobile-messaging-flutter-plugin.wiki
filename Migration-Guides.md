@@ -3,6 +3,15 @@
 * [Migration from `1.3.x` to `1.4.x`](#migration-from-13x-to-14x)
 * [Migration from `0.8.x` to `0.9.x`](#migration-from-08x-to-09x)
 
+## Migration from `5.0.x` to `6.0.x`
+
+Since this version, Gradle's declarative approach is used, [official migration guide](https://docs.flutter.dev/release/breaking-changes/flutter-gradle-plugin-apply). While your projects can keep the [legacy imperative apply script](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin-old) method, for the Plugin DSL approach see [this page](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin).
+
+For [WebRTC](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/webrtc-calls-and-ui) enablement, flag should be present in `gradle.properties` file:
+```groovy
+withWebRTCUI=true
+```
+
 ## Migration from `3.0.x` to `4.0.x`
 
 From this version we've added support for [Full-featured In-App notifications](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/In-app-notifications#full-featured-in-app-notifications).
