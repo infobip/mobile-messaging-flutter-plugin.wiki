@@ -2,8 +2,10 @@
 
 - [Intro](#intro)
 - [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
+- [Display In-app chat screen](#display-in-app-chat-screen)
 - [Display In-app chat view](#display-in-app-chat-view)
-- [Customize In-app chat view](#customize-in-app-chat-view)
+- [Customize In-app chat](#customize-in-app-chat)
+- [Customer's Chat History](#customers-chat-history)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
@@ -20,12 +22,12 @@
 
 # Intro
 
-In-app chat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) and that's why Mobile Messaging should be included into your application and properly configured. In-app chat requires from you a careful setup, both in your mobile app and in Infobip's portal. The following steps must be prepared in order to ensure the chat communication:
+In-app chat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) and that's why Mobile Messaging should be included into your application and properly configured. In-app chat requires from you a careful setup, both in your mobile app and in your [Infobip account](https://portal.infobip.com/login). The following steps must be prepared in order to ensure the chat communication:
 
 1. Include and setup [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) plugin in your application. If you haven't already, please follow its [Quick start guide](https://github.com/infobip/mobile-messaging-flutter-plugin#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID) in your device, you'll be able to successfully connect to In-app chat in the next steps.
 
 
-2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [link](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you created in step 1 to the widget configuration.
+2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [connect](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) it with the [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you created in step 1 to the widget configuration.
 
 
 3. Setup In-app chat for [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-flutter-plugin#mobile-messaging-sdk-plugin-for-flutter) plugin, put `inAppChatEnabled: true` in configuration:
@@ -37,8 +39,10 @@ InfobipMobilemessaging.init(Configuration(
 ));
 ```
 
-# Display In-app chat view
-By default in-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
+# Display In-app chat screen
+
+In-app chat provides a built-in chat screen which you can quickly embed into your own application. It contains a **navigation toolbar**, a **messages list** and the **message text and attachment input**. For a more flexible and customizable approach to show chat, such as hiding the toolbar and/or the input to replace them with your own, check the next section [Display In-app chat view](#display-in-app-chat-view). Together with chat [customization options](#customize-in-app-chat) you can integrate In-app chat to perfectly fit all your design needs. If instead you prefer to use our provided components, initialize In-app chat screen with just one line of code:
+
 ```dart
 InfobipMobilemessaging.showChat()
 ```
@@ -47,15 +51,149 @@ InfobipMobilemessaging.showChat()
 <td width=50%><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/InAppChat-Android.png?raw=true?raw=true" alt="android_chat_screen"/></td>
 <td width=50%><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/InAppChat-iOS.PNG?raw=true?raw=true" alt="ios_chat_screen"/></td>
 </tr>
-<caption align="bottom"><b>Examples of Android and iOS in-app-chat</b></caption>
+<caption align="bottom"><b>Examples of Android and iOS In-app chat</b></caption>
 </table>
-You can configure presenting options for iOS, so that in-app chat screen will be displayed with toolbar and x button for iOS.
 
+It will immediately open the chat screen on top of the current screen. It is a quick and simple to integrate full screen end-to-end chat solution.
+
+# Display In-app chat view
+
+In-app chat provides `ChatView` widget where you have much more control over the chat. The widget offers many public functions and properties, such as control over the visibility of navigation toolbar and message input, and the possibility of replacing with your own. Although you have a full control over the chat screen content, there are some steps we recommend you to follow:
+
+Full code of example integration of `ChatView` can be checked in the [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/lib/screens/screen_chat_view.dart).
+
+1. Create base skeleton of stateful widget and build `ChatView`. `ChatView` constructor optional arguments `withToolbar` and `withInput` allows you to define visibility of navigation toolbar and message input. The only mandatory argument `onNativeViewCreated` callback function provides you with a `ChatViewController`, which offers the public functions to control the chat.
 ```dart
-InfobipMobilemessaging.showChat(shouldBePresentedModallyIOS: true);
+import 'package:infobip_mobilemessaging/chat_view.dart';
+
+class ChatViewDemo extends StatefulWidget {
+  const ChatViewDemo({super.key});
+
+  @override
+  State createState() => _ChatViewDemoState();
+}
+
+class _ChatViewDemoState extends State<ChatViewDemo> {
+  ChatViewController? _chatViewController;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ChatView(
+      withInput: true,
+      withToolbar: true,
+      onNativeViewCreated: _onNativeViewCreated,
+    );
+  }
+
+  void _onNativeViewCreated(ChatViewController controller) {
+    _chatViewController = controller;
+  }
 ```
 
-# Customize In-app chat view
+2. Use the `ChatViewController` to subscribe chat events and much more, see [controller public functions](#chatviewcontroller-public-functions) for more details. You can find all chat events in the `ChatViewEvent` class. 
+```dart
+
+import 'package:infobip_mobilemessaging/chat_view.dart';
+import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
+
+...
+
+  void _subscribeToEvents() {
+    _chatViewController?.on(
+        ChatViewEvent.chatViewChanged, (String chatView) => {
+          log('chat view changed: $chatView'),
+        }
+    );
+  }
+  
+...
+
+```
+
+## `ChatViewController` public functions
+```dart
+  /**
+   * Navigates chat from [THREAD] back to [THREAD_LIST] destination in multithread chat.
+   * It does nothing if widget is not multithread.
+   * All multi-thread chat destinations:
+   * LOADING, THREAD_LIST, LOADING_THREAD, THREAD, CLOSED_THREAD, SINGLE_MODE_THREAD
+   */
+  void showThreadsList();
+
+  /**
+   * Set the language of the chat.
+   * Parameter [language] in locale format e.g.: en-US
+   */
+  void setLanguage(String language);
+
+  /**
+   * Set contextual data of the chat.
+   * Parameter [data] in JSON string format
+   * Parameter [allMultiThreadStrategy] multithread strategy flag, true -> ALL, false -> ACTIVE
+   */
+  void sendContextualData(String data, bool allMultiThreadStrategy)
+
+  /**
+   * Set the theme of the Livechat Widget.
+   * You can define widget themes in [https://portal.infobip.com/apps/livechat/widgets"](Live chat widget setup page) in Infobip Portal, section `Advanced customization`.
+   * Please check widget [https://www.infobip.com/docs/live-chat/widget-customization](documentation) for more details.
+   * Function allows to change widget theme while chat is shown - in runtime.
+   * If you set widget theme before chat is initialized by [InAppChatView.init] the theme will be used once chat is loaded.
+   * Parameter [widgetTheme] unique theme name, empty or blank value is ignored.
+   */
+  void setWidgetTheme(String widgetTheme);
+
+  /**
+   * Sends draft message to be show in chat to peer's chat.
+   * Parameter [draft] message to be sent
+   */
+  void sendChatMessageDraft(String draft);
+
+  /**
+   * Sends message to the chat.
+   * Parameter [message] message to be send, max length allowed is 4096 characters
+   */
+  void sendChatMessage(String message);
+
+  /**
+   * Sends attachment to the chat.
+   * Parameter [attachment] attachment to be send
+   */
+  void sendChatAttachment(ChatViewAttachmentData attachment);
+
+  /**
+   * Returns true if chat is synchronized and multithread feature is enabled, otherwise returns false.
+   */
+  Future<bool> isMultithread();
+
+  /**
+   * Registers a callback for the given event name.
+   * [ChatViewEvent] class provides constants of all available events names
+   */
+  Future<void> on(String eventName, Function callback);
+
+  /**
+   * Unregisters a callback for the given event name.
+   */
+  Future<void> unregister(String eventName, Function? callback);
+
+  /**
+   * Unregisters all callbacks for the given event name.
+   */
+  Future<void> unregisterAllHandlers(String eventName);
+```
+
+# Customize In-app chat
 You can define your own custom appearance for chat view: It is part of `Configuration` object passed to `InfobipMobilemessaging.init()`. If it is undefined, its settings will be taken from web widget configuration (as defined in Infobip Portal).
 We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app).
 
@@ -156,6 +294,16 @@ To set Livechat theme in In-app chat you must:
 1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
 2. Once you know the names of your themes, you can use them in `Configuration`.
 
+# Customer's Chat History
+
+Once your app is installed, it is assigned a set of IDs for receiving push notifications and connecting to LiveChat. Additionally, a mostly empty "person" entity is automatically created on the Infobip side as part of the installation. For more details, see another page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations).
+
+While having an anonymous customer/person fits some use cases, most likely you'll have an authenticated customer you can/want to identify (for example, by their email, phone number, or some other unique ID). To do so, use the [Personalize feature](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) of the Mobile messaging SDK. You can link your customer to your app installation and also you'll be able to recover a chat history with that customer.
+
+Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id). Next time the chat shows up, previously sent messages will be present, recovering the open conversation.
+
+There is also an option to [depersonalize](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#depersonalization) a customer. This reverts the customer to its original, anonymous state emptying the chat history. This is a common/suggested practice for log-out flows.
+
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
 
@@ -172,13 +320,13 @@ InfobipMobilemessaging.on(
 In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Library-events) plus following chat specific events:
 All In-app chat events are currently supported only in Android.
 
-| Event | Parameters | Description |
-| --- | --- | --- |
-| `unreadMessageCounterUpdated` | Unread messages count | Triggered when number of unread messages is changed. |
-| `chatViewStateChanged` | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
-| `chatConfigurationSynced` |  | Triggered when chat configuration is synchronized. (Note: Android only) |
-| `chatLivechatRegistrationIdUpdated` | Livechat registration id | Triggered when livechat registration id is updated. (Note: Android only) |
-| `chatAvailabilityUpdated` | Boolean telling if chat is available | Triggered when chat availability is updated.|
+| Event                               | Parameters                                                                                                                    | Description                                                              |
+|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------|
+| `unreadMessageCounterUpdated`       | Unread messages count                                                                                                         | Triggered when number of unread messages is changed.                     |
+| `chatViewStateChanged`              | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed.                        |
+| `chatConfigurationSynced`           |                                                                                                                               | Triggered when chat configuration is synchronized. (Note: Android only)  |
+| `chatLivechatRegistrationIdUpdated` | Livechat registration id                                                                                                      | Triggered when livechat registration id is updated. (Note: Android only) |
+| `chatAvailabilityUpdated`           | Boolean telling if chat is available                                                                                          | Triggered when chat availability is updated.                             |
 
 Library events can be subscribed on using the following code snippet:
 
