@@ -2,7 +2,7 @@
   - [Requirements](#requirements)
   - [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
   - [Setting up Xcode project](#setting-up-xcode-project)
-  - [Troubleshooting](#troubleshooting)
+  - [Troubleshooting and Customising Push Notification Content](#troubleshooting-and-customising-push-notification-content)
 - [Sending content](#Sending-content)
 - [Receiving on Android](#Receiving-on-Android)
 - [Receiving on iOS](#Receiving-on-iOS)
@@ -48,8 +48,8 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 3. Run `pod update` from Terminal, from the `ios` folder
 
-### Troubleshooting
- * Check article for native platform - [Notification Service Extension for Rich Notifications and better delivery reporting on iOS 10](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10)
+### Troubleshooting and Customising Push Notification Content
+ * Check article for native platform - [Notification Service Extension for Rich Notifications and better delivery reporting on iOS](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS)
 
 ## Sending content
 
