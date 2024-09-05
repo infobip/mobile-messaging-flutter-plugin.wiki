@@ -7,6 +7,7 @@
 - [Customize In-app chat](#customize-in-app-chat)
 - [Customer's Chat History](#customers-chat-history)
 - [Handle notification taps](#handle-notification-taps)
+- [Customize notifications](#customize-notifications)
 - [In-app chat events](#in-app-chat-events)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
@@ -317,6 +318,19 @@ InfobipMobilemessaging.on(
           if (message.chat) {print('Chat message tapped')}
         });
 ```
+
+# Customize notifications
+
+Set title and message body in in-app chat notifications and override default values.
+Default value for title is `Chat message`.
+Default value for body is original message content from push notification.
+To use default values again you have to set `setChatPushTitle(null)` and `setChatPushBody(null)`.
+Supported only by Android platform.
+```dart
+InfobipMobilemessaging.setChatPushTitle("Custom notification title");
+InfobipMobilemessaging.setChatPushBody("Custom notification body");
+```
+
 
 ## In-app chat events
 
