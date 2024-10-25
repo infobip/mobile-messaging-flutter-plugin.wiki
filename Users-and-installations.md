@@ -7,10 +7,12 @@
     * [Setting installation as primary](#setting-installation-as-primary)
     * [Custom attributes](#custom-attributes)
 - [User](#user)
+    * [User types (roles)](#user-types-roles)
     * [Personalization: external user ID, emails and phone numbers](#personalization-external-user-id-emails-and-phone-numbers)
         + [External User ID](#external-user-id)
         + [Depersonalization](#depersonalization)
         + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
+        + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
     * [Standard attributes](#standard-attributes)
     * [Custom attributes](#custom-attributes-1)
     * [Tags](#tags)
@@ -106,6 +108,20 @@ You can always get current user data from server via the SDK API. The request pr
 
 ```dart
 var userData = await InfobipMobilemessaging.fetchUser();
+```
+
+### User types (roles)
+There are two types of user profiles: `Lead` and `Customer`:
+
+#### Leads
+Leads are profiles with the person`s name and contact information that has not been verified.
+
+#### Customers
+Leads are changed to Customers during personalization using the provided identifiers. If profile is already a `Customer`, profile is updated with the information about the installation.
+
+```dart
+var user = await InfobipMobilemessaging.fetchUser();
+var type = user.type; //LEAD or CUSTOMER
 ```
 
 ### Personalization: external user ID, emails and phone numbers
@@ -210,6 +226,21 @@ try {
 } on PlatformException catch (e) {
     //check the error
 }
+```
+
+#### Personalize but keep profile as Lead
+
+If you want to do a personalization without promoting profile to `Customer` you can set `keepAsLead` parameter to `true`.
+
+```dart
+await InfobipMobilemessaging.personalize(
+        PersonalizeContext(
+          userIdentity: userIdentity,
+          userAttributes: null,
+          forceDepersonalize: true,
+          keepAsLead: true
+        ),
+      );
 ```
 
 ### Standard attributes
