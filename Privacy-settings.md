@@ -4,15 +4,14 @@ Mobile Messaging SDK has several options to provide different levels of users pr
 await InfobipMobilemessaging.init(Configuration(
     applicationCode: ...,
     inAppChatEnabled: true,
-    androidSettings: AndroidSettings(firebaseSenderId: "..."),
     iosSettings: IOSSettings(
-        notificationTypes: ["alert", "badge", "sound"],
+        notificationTypes: ['alert', 'badge', 'sound'],
         forceCleanup: false,
         logging: true),
     privacySettings: PrivacySettings(
         carrierInfoSendingDisabled: true,
         userDataPersistingDisabled: true,
-        systemInfoSendingDisabled: true
+        systemInfoSendingDisabled: true,
     ),
     ));
 ...

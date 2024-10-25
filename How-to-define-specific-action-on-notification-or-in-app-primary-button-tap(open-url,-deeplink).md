@@ -3,7 +3,7 @@ Available actions:
 * Opening of the external web content in device browser
 * Opening of particular mobile app screen over deeplink
 
-To define which action to perform on notification tap or on in-app notification primary button tap you can use [API](https://www.infobip.com/docs/api#programmable-communications/mobile-app-messaging/send-single-push-notification) (`notificationOptions.primaryButtonAction` parameter) or [Infobip portal](https://portal.infobip.com/broadcast).
+To define which action to perform on notification tap or on in-app notification primary button tap you can use [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) (`notificationOptions.primaryButtonAction` parameter) or [Infobip portal](https://portal.infobip.com/broadcast).
 
 ## Implementation of action handling within the application
 

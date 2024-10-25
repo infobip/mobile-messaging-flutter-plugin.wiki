@@ -9,14 +9,14 @@ Since Flutter version [5.0.0](https://github.com/infobip/mobile-messaging-flutte
 
 ## Fetching Inbox messages
 
-Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
+Inbox messages can be fetched _only_ by personalized users (learn more about personalization [here](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#personalization-external-user-id-emails-and-phone-numbers)). It is important to mention that only personalization by External User Id is supported, however, since this Id can be any meaningful string, you can specify a unique users Phone number or Email as an External User Id but keep in mind that this is the case-sensitive data.
 
 Mobile Messaging Inbox SDK provides two APIs for fetching messages:
 - API that requires user to be authenticated (uses access token based authorization)
     ```dart
     Inbox inbox = await InfobipMobilemessaging.fetchInboxMessages(
-        "<# token - your JWT in Base64 #>", 
-        "<# externalUserId - some user Id #>", 
+        '<# token - your JWT in Base64 #>', 
+        '<# externalUserId - some user Id #>', 
         FilterOptions(), // for more details about this field visit Filtering options section below
         );
     ```
@@ -25,11 +25,11 @@ Mobile Messaging Inbox SDK provides two APIs for fetching messages:
 - API that does not require user to be authenticated (uses application code based authorization)
     ```dart
     MobileMessaging.fetchInboxMessagesWithoutToken(
-        "<# externalUserId - some user Id #>", 
+        '<# externalUserId - some user Id #>', 
         FilterOptions(), // filterOptions
         );
     ```
-  This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
+  This API only works for Sandbox App Profiles (make sure you have created a Sandbox App Profile on [Infobip Portal](https://portal.infobip.com/apps/mam/profiles)) and should be used only for testing and demo purposes. It has no additional requirements and it's simple to use. In order to enable this API for your App Profile choose the "Application code" radio button in "Inbox authorization type" section on your [App Profile's configuration page](https://portal.infobip.com/apps/mam/profiles).
 
 
 ### Structure of response data
@@ -49,8 +49,8 @@ So, as a result, aside of list of messages, you will also receive two additional
 You can access fields in response as:
 ```dart
     Inbox inbox = await InfobipMobilemessaging.fetchInboxMessages(
-        "<# token - your JWT in Base64 #>",
-        "<# externalUserId - some user Id #>",
+        '<# token - your JWT in Base64 #>',
+        '<# externalUserId - some user Id #>',
         FilterOptions());
 
     if (inbox.messages.isNotEmpty) {
@@ -78,8 +78,8 @@ The following example demonstrates, how you can recognize and handle the "UNAUTH
 ```dart
     try {
         Inbox inbox = await InfobipMobilemessaging.fetchInboxMessages(
-                "<# token - your JWT in Base64 #>",
-                "<# externalUserId - some user Id #>",
+                '<# token - your JWT in Base64 #>',
+                '<# externalUserId - some user Id #>',
                 FilterOptions());
     } catch (e) {
         if (e.code == 'UNAUTHORIZED') {
@@ -111,8 +111,8 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
     );
     
     var inbox = await InfobipMobilemessaging.fetchInboxMessages(
-        "<# token - your JWT in Base64 #>",
-        "<# externalUserId - some user Id #>",
+        '<# token - your JWT in Base64 #>',
+        '<# externalUserId - some user Id #>',
         filterOptions);
 ```
 
@@ -122,13 +122,13 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
     var filterOptions = FilterOptions(
       fromDateTime: null,
       toDateTime: null,
-      topic: "myPromoTopic",
+      topic: 'myPromoTopic',
       limit: null,
     );
 
     var inbox = await InfobipMobilemessaging.fetchInboxMessages(
-        "<# token - your JWT in Base64 #>",
-        "<# externalUserId - some user Id #>",
+        '<# token - your JWT in Base64 #>',
+        '<# externalUserId - some user Id #>',
         filterOptions);
 ```
 
@@ -145,8 +145,8 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
     );
 
     var inbox = await InfobipMobilemessaging.fetchInboxMessages(
-        "<# token - your JWT in Base64 #>",
-        "<# externalUserId - some user Id #>",
+        '<# token - your JWT in Base64 #>',
+        '<# externalUserId - some user Id #>',
         filterOptions);
     
     for (var i in inbox.messages) {
@@ -161,6 +161,6 @@ You can mark Inbox messages as seen/read using the following API:
     var messageIds = ['messageId_1', 'messageId_2', 'messageId_3']; //list of message Ids that you consider as seen by the end user
     
     InfobipMobilemessaging.setInboxMessagesSeen(
-       "<# externalUserId - some user Id #>",
+       '<# externalUserId - some user Id #>',
        messageIds);
 ```

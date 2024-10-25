@@ -6,14 +6,14 @@ For Mobile Messaging Plugin we've provided an [Example app](https://github.com/i
 As the first step, you will need to have an [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) set up in [Infobip Portal](https://portal.infobip.com/push/applications) for your account. If you already have it, then you can skip this section, otherwise:
 
 ### Android
-1. Prepare your [Firebase Cloud Messaging](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get `google-services.json` file and Server API Key.
+1. Prepare your [Firebase Cloud Messaging](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging-(FCM-HTTP-v1-API)) to get `google-services.json` file and Private Key JSON file.
 2. Prepare your Infobip account to get your `application code`:
-    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip portal.
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-profile-create-and-enable-a-mobile-application-profile) on Infobip portal.
     2. Navigate to your Application where you will get the `application code`.
     3. Mark the "Available on Android" checkbox.
-    4. Insert previously obtained FCM Server Key (Server API Key).
+    4. Upload previously obtained Google Private Key JSON file.
 
-    <center><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/FCMAppSetup.png" alt="CUP Settings Android"/></center>
+    <img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/fcmapiv1/UploadPrivateKeyJson.png" alt="CUP Settings Android"/>
 
 ### iOS
 1. Prepare your App ID, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)).
@@ -23,7 +23,7 @@ As the first step, you will need to have an [Mobile Messaging application profil
     3. Mark the "Available on iOS" checkbox.
     4. Click on "UPLOAD" under "APNS Certificates" and locate the .p12 certificate you exported from your Keychain earlier.
 
-    <center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/CUPCertificate.png?raw=true" alt="CUP Settings iOS"/></center>
+    <img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/CUPCertificate.png?raw=true" alt="CUP Settings iOS"/>
 
 ## Run example application
 
@@ -33,7 +33,7 @@ As the first step, you will need to have an [Mobile Messaging application profil
 ```dart
 await InfobipMobilemessaging.init(
   Configuration(
-    applicationCode: "Your Application Code",
+    applicationCode: 'Your Application Code',
 ```
 
 ### Android
@@ -43,7 +43,7 @@ await InfobipMobilemessaging.init(
 
 ### iOS
 
-To complete setup for iOS you need to open install Cocoapod dependencies - run `cd example/ios` & `pod update` to install them. Then open the project in the XCode and select your development team for signing the app for `Example` target: 
+To complete setup for iOS you need to open install CocoaPods dependencies - run `cd example/ios` & `pod update` to install them. Then open the project in the XCode and select your development team for signing the app for `Example` target: 
 
 ![](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/xCodeExampleSigning.png)
 

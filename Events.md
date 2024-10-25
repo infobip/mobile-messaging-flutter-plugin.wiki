@@ -1,4 +1,4 @@
-Events are an integration point for our "Moments" engagement platform. They allow you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
+Events are an integration point for our "Moments" engagement platform. They allow you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers might be later used to:
 * build segments of recipients for the Flow message campaigns;
 * get insights about user behaviour.
 
@@ -18,7 +18,7 @@ Custom events are those that you have defined yourself and want to track via Mob
 
 ### Create event definition
 The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, it can be accepted by the plugin integrated within your mobile app.
-<center><img src="images/EventDefinitionPage.png" alt="Event Definition page on Portal"/></center>
+<img src="images/EventDefinitionPage.png" alt="Event Definition page on Portal"/>
 
 ### Submit event
 According to this event definition, the resulting event can be initialized within your app as follows:
@@ -49,7 +49,7 @@ In order to send the event to the server, you have two options to choose from:
     ```
 
 After the successful submission, the new event will appear in the Person screen, under the Events tab:
-<center><img src="images/EventTabPerson.png" alt="Person events"/></center>
+<img src="images/EventTabPerson.png" alt="Person events"/>
 
 > ### Notice
 > Please note the "App Launch" and "Install" events on the screenshot above - these events are not custom ones but our **internal standard** events, the Mobile Messaging SDK submits them automatically for you. Full list of standard events is: "App Launch", "Install", "Uninstall", "Personalize", "Depersonalize".

@@ -14,7 +14,7 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 ## Requirements
 
 * Ruby 2.3.8 to run "mmine" command.
-* iOS deployment target not lower than 10.0
+* iOS deployment target not lower than 12.0
 
 ### Setting up App Group ID for an App ID
 
