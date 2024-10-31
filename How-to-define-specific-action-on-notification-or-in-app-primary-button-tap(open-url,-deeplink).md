@@ -3,7 +3,11 @@ Available actions:
 * Opening of the external web content in device browser
 * Opening of particular mobile app screen over deeplink
 
-To define which action to perform on notification tap or on in-app notification primary button tap you can use [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) (`notificationOptions.primaryButtonAction` parameter) or [Infobip portal](https://portal.infobip.com/broadcast).
+To set up action via [Broadcast](https://portal.infobip.com/broadcast) or [Flow](https://portal.infobip.com/broadcast) choose "Mobile Push" channel and specify action button properties:
+- Action: Choose from the list
+- URL: Provide required URL or deeplink
+
+Also, you can set up action for push or [Mirror push notification](Mirror-push-notifications) using [API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) by specifying `notificationOptions.primaryButtonAction`
 
 ## Implementation of action handling within the application
 

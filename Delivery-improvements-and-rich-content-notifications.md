@@ -53,8 +53,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ## Sending content
 
-In order to receive media content through Push messages, you need to create a new campaign on Customer portal or [send a message](https://www.infobip.com/docs/mobile-app-messaging/send-mobile-app-messages-over-api) through Push HTTP API
-with `contentUrl` parameter.
+In order to receive media content through Push messages, you need to create a new campaign on Customer portal or [send a message](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification) through Push HTTP API
 
 <table class="rich_notif">
 <tr>

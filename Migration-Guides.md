@@ -1,7 +1,12 @@
+* [Changes in documentation](#changes-in-documentation)
 * [Migration from `3.0.x` to `4.0.x`](#migration-from-30x-to-40x)
 * [Migration from `1.x` to `2.x`](#migration-from-1x-to-2x)
 * [Migration from `1.3.x` to `1.4.x`](#migration-from-13x-to-14x)
 * [Migration from `0.8.x` to `0.9.x`](#migration-from-08x-to-09x)
+
+## Changes in documentation
+
+`Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
 
 ## Migration from `5.0.x` to `6.0.x`
 
