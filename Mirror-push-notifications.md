@@ -48,6 +48,20 @@ For [interactive notifications](Interactive-notifications), actions defined for 
 |----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | <img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/InAppPredefinedActionsAndroid.png?raw=true" alt="Mirror push dialog with predefined actions (interactive) in Android" height="220px"/> | <img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/InAppPredefinedActionsIos.png?raw=true" alt="Mirror push dialog with predefined actions (interactive) in iOS" height="220px"/> |
 
+#### Customize button text color
+
+##### Android
+Button text color on Mirror push dialog can be defined in a style named `InAppDialog`, such as:
+```xml
+<style name="InAppDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <item name="buttonBarNegativeButtonStyle">@style/DialogButtonStyle</item>
+    <item name="buttonBarPositiveButtonStyle">@style/DialogButtonStyle</item>
+</style>
+
+<style name="DialogButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+    <item name="android:textColor">@android:color/black</item>
+</style>
+```
 
 ### Banner
 Temporary banners will simply appear at the top of your screen and then disappear after few seconds. When `inAppStyle` notification option is set to `BANNER` for API call or in Portal campaign settings, the Mirror push notification will be shown up in the following cases:
