@@ -363,18 +363,20 @@ There are two possible scenarios:
 ### Multi-thread strategy
 In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, Mobile Messaging SDK needs to know to which conversations send contextual data:
 - `ACTIVE` - sends metadata to a currently active conversation
-- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+- `ALL` - sends metadata to all non-closed conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+- `ALL_PLUS_NEW` -  sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using  `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of  `ALL_PLUS_NEW`.
 
 Mobile Messaging SDK function to send contextual data has two parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
 2. A multithread strategy, possible values are:
-  - `true` = metadata sent to `ALL` non-closed conversations for a widget
-  - `false` = metadata sent to `ACTIVE` only conversation for a widget
+  - `ChatMultithreadStrategies.all` = metadata sent to all non-closed conversations for a widget
+  - `ChatMultithreadStrategies.active` = metadata sent to active only conversation for a widget
+  - `ChatMultithreadStrategies.allPlusNew` = metadata sent to all non-closed and new conversations.
 
 Usage:
 
 ```dart
-InfobipMobilemessaging.sendContextualData("{ exampleKey: 'InAppChat Metadata Value Example' }", false);
+InfobipMobilemessaging.sendContextualDataWithStrategy("{ exampleKey: 'InAppChat Metadata Value Example' }", ChatMultithreadStrategies.active);
 ```
 
 > ### Note:
