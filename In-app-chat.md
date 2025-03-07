@@ -259,6 +259,31 @@ To set Livechat theme in In-app chat you must:
 1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
 2. Once you know the names of your themes, you can use them in `Configuration`.
 
+
+## Extra configurations
+
+The InAppChatExtras class provides additional configuration options for the in-app chat behavior within the Configuration.
+
+To use InAppChatExtras, include it in the Configuration object when initializing InfobipMobilemessaging:
+
+```dart
+InfobipMobilemessaging.init(Configuration(
+        ...
+        inAppChatExtras: mmConfig.InAppChatExtras(
+          ...
+        ),
+        ...
+));
+```
+
+Available parameters: 
+
+```dart
+class InAppChatExtras {
+  final bool? shouldHandleKeyboardAppearance; // iOS only, controls keyboard appearance handling by Native Side, true by default
+}
+```
+
 # Customer's Chat History
 
 Once your app is installed, it is assigned a set of IDs for receiving push notifications and connecting to LiveChat. Additionally, a mostly empty "person" entity is automatically created on the Infobip side as part of the installation. For more details, see another page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations).
