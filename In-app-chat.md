@@ -121,6 +121,8 @@ import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
 
 ```
 
+3. Important note on iOS: when using the ChatView [mentioned here](#display-in-app-chat-view), instead of the chat screen from showChat() method, you need to define, in the chat customisation, the variable `shouldHandleKeyboardAppearance` as false, so it is Flutter the one defining the frames when keyboard appear, and not the native chat. Otherwise, the chat input would be moved up twice.
+
 ## `ChatViewController` public functions
 ```dart
   /**
@@ -235,6 +237,7 @@ We offer an example on chat customization in the [example application](https://g
   - `chatInputSeparatorLineColor` -- in hex format, color of a separator between the chat and the chat input
   - `chatInputSeparatorLineVisible` -- boolean indicating if separator line is visible
   - `chatInputCursorColor` -- in hex format, color of chat input cursor
+  - `shouldHandleKeyboardAppearance` -- iOS only. This parameter defines if the displacement of chat content when the keyboard appears (or disappears) needs to be handled by native input, or left to Flutter. Default is true. As general rule, calls to showChat() will need it enabled, while use of ChatView() will need it disabled.
 
 ## ToolbarCustomization fields
 - `backgroundColor` -- in hex format, background of toolbar
@@ -258,31 +261,6 @@ Livechat widget themes are defined on the [Live chat widget setup page](https://
 To set Livechat theme in In-app chat you must:
 1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
 2. Once you know the names of your themes, you can use them in `Configuration`.
-
-
-## Extra configurations
-
-The InAppChatExtras class provides additional configuration options for the in-app chat behavior within the Configuration.
-
-To use InAppChatExtras, include it in the Configuration object when initializing InfobipMobilemessaging:
-
-```dart
-InfobipMobilemessaging.init(Configuration(
-        ...
-        inAppChatExtras: mmConfig.InAppChatExtras(
-          ...
-        ),
-        ...
-));
-```
-
-Available parameters: 
-
-```dart
-class InAppChatExtras {
-  final bool? shouldHandleKeyboardAppearance; // iOS only, controls keyboard appearance handling by Native Side, true by default
-}
-```
 
 # Customer's Chat History
 
