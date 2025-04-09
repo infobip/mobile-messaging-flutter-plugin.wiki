@@ -37,3 +37,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
 * [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
 * [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
+* [How to create Android notification channel with custom sound](How-to-create-android-notification-channel-with-custom-sound.md)
