@@ -1,6 +1,6 @@
 ## Create a custom notification channel with custom sound for Android
 
-To enable custom sound for notifications, you need to create a custom notification channel. This is done by adding `notificationChannelId`, `notificationChannelName` and `notificationSound` as part of Android configuration in the `MobileMessaging.init` method.
+To enable custom sound for notifications, you need to create a custom notification channel. This is done by adding `notificationChannelId`, `notificationChannelName` and `notificationSound` as part of Android configuration in the `InfobipMobilemessaging.init` method.
 Note that all three fields must be provided; `null` or empty strings won't be accepted.
 
 ```dart
