@@ -38,4 +38,5 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
 * [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
 * [How to create an Android notification channel with a custom sound](How-to-create-android-notification-channel-with-custom-sound)
-* [How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider](How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider)
+* [How to integrate the Infobip Mobile Messaging SDK with another push notifications provider](How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider)
+* [Notification Service Extension not displaying images](Notification-Service-Extension-not-displaying-image)

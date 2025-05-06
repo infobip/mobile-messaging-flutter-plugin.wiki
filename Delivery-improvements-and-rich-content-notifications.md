@@ -50,6 +50,7 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ### Troubleshooting and Customising Push Notification Content
  * Check article for native platform - [Notification Service Extension for Rich Notifications and better delivery reporting on iOS](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS)
+ * For Notification Service extension, check [Notification Service Extension not displaying images](Notification-Service-Extension-not-displaying-image)
 
 ## Sending content
 
