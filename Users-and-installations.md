@@ -126,6 +126,8 @@ var type = user.type; //LEAD or CUSTOMER
 
 ### Personalization: external user ID, emails and phone numbers
 
+> **Note:** If you [disallowed all mobile SDK requests](User-data-authorization#disallow-all-mobile-SDK-requests), you cannot use the mobile SDK for personalization. Instead, use the [Contact Information API](https://www.infobip.com/docs/api/customer-engagement/people).
+
 Each user can have `External user ID`, `Emails` and `Phone numbers`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `External user ID`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
 
 Following restrictions apply:
