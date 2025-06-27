@@ -18,5 +18,6 @@
 * [In-app chat](In-app-chat)
 * [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration Guides](Migration-Guides)
+* [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki#faq)
