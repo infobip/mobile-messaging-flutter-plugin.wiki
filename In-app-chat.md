@@ -210,8 +210,8 @@ We offer an example on chat customization in the [example application](https://g
 - Toolbar
   - `chatToolbar` --  a [ToolbarCustomization](##toolbarcustomization-fields) instance, used in chat screen
   - `attachmentPreviewToolbar` --  a [ToolbarCustomization](##toolbarcustomization-fields) instance, used in attachment preview screen
-  - `attachmentPreviewSaveMenuItemIcon` -- save icon resource (path to file) in attachment preview screen
-  - `attachmentPreviewMenuItemsIconTint` -- in hex format, icons tint in attachment preview screen
+  - `attachmentPreviewToolbarSaveMenuItemIcon` -- save icon resource (path to file) in attachment preview screen
+  - `attachmentPreviewToolbarMenuItemsIconTint` -- in hex format, icons tint in attachment preview screen
 - Network error
   - `networkErrorText` -- text of network error alert
   - `networkErrorTextColor` -- in hex format, text color of network error alert
