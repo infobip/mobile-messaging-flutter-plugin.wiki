@@ -18,6 +18,7 @@
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
 - [Chat and push notifications](#chat-and-push-notifications)
+- [Handle chat errors](#handle-chat-errors)
 - [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
 - [Troubleshooting](#troubleshooting)
 
@@ -197,6 +198,27 @@ import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
    * Unregisters all callbacks for the given event name.
    */
   Future<void> unregisterAllHandlers(String eventName);
+  
+  /**
+   * Sets the chat exception handler in case you want to intercept and
+   * display the errors coming from the chat on your own (instead of relying on the prebuild error banners).
+   *
+   * The `exceptionHandler` is a function that receives the exception. Passing `null` will remove the previously set handler.
+   *
+   * `dart
+   * await _chatViewController?.setExceptionHandler((ChatException exception) async (
+   *   print('Received exception: $exception');
+   *  (}, (error) {
+   *   print('Flutter app: Received exception ended with error $error');
+   * }
+   * `
+   * Parameter [exceptionHandler] is a function that receives an ChatException when it happens. Passing `null` will remove the previously set handler.
+   * Parameter [onError] is an optional error handler for catching exceptions thrown when listening for exceptions.
+   */
+  Future<void> setExceptionHandler(
+    Future<void> Function(ChatException exception)? exceptionHandler, [
+    void Function(Object error)? onError,
+  ])
 ```
 
 # Customize In-app chat
@@ -424,6 +446,25 @@ await InfobipMobilemessaging.setChatJwtProvider(
 ```
 
 Note: `jwtProvider` callback argument may be invoked multiple times during the widget's lifecycle due to events such as screen orientation changes or network reconnections. **It is essential to supply a fresh, new, valid JWT on each invocation.**
+
+# Handle chat errors
+
+You can handle chat-related errors by setting exception handler before [showing the chat screen](#display-in-app-chat-screen).
+
+**Typical use cases:**
+- **User Notifications:** Show friendly error messages if chat fails to load or send.
+- **Error Logging:** Report errors to remote logging services for monitoring.
+- **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
+
+```dart
+await InfobipMobilemessaging.setChatExceptionHandler((ChatException exception) async (
+  //Your error handling logic
+  print('Received chat exception: $exception.');
+ (}, (error) {
+  print('Could not set exception handler.');
+}
+InfobipMobilemessaging.showChat()
+```
 
 # Chat and push notifications
 
