@@ -69,7 +69,7 @@ InfobipMobilemessaging.saveInstallation(installation);
 
 On the Infobip account, a single user profile can have one or more mobile devices with the application installed. You might want to mark one of these devices as the primary device and send push messages only to this device (e.g. receive bank authorization codes only on one device). To achieve this and similar use-cases, you can utilize the APIs provided by the Mobile Messaging SDK.
 
-For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
+For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
 
 By default, all installations are marked as non-primary. Note that the primary setting is being reset for installation after depersonalization.
 
@@ -104,7 +104,7 @@ These custom attributes can be seen under push destination on portal:
 
 ## User
 
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalized targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
 
@@ -249,15 +249,14 @@ await InfobipMobilemessaging.personalize(
 
 ### Standard attributes
 
-You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
-
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc. For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the server.
 ```dart
-var user = UserData(
-    firstName: 'John',
-    lastName: 'Doe',
-    birthday: '1968-02-10',
-    gender: Gender.Male,
-);
+var user = await InfobipMobilemessaging.getUser();
+user.firstName = 'John';
+user.lastName = 'Doe';
+user.birthday = '1968-02-10';
+user.gender = Gender.Male;
+
 try {
     await InfobipMobilemessaging.saveUser(user);
 } on PlatformException catch (e) {
@@ -267,8 +266,6 @@ try {
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our [Personalize API](https://www.infobip.com/docs/api/customer-engagement/people/personalize-push-instance) or [SDK method](#personalization-external-user-id-emails-and-phone-numbers).
 
-For editing any attributes of the existing user, perform `fetchUser()` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
-
 ### Custom attributes
 
 Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number` (converted all to `Decimal number` type), `boolean`, `date`, `datetime` or `list of objects` data type. SDK allows both getting and setting these custom attributes.
@@ -277,8 +274,8 @@ Difference between `date` and `datetime` types is that usage of `date` doesn't s
 
 You can easily update custom attributes of a user with the same api:
 ```dart
-User user = {
-    customAttributes: {
+var user = await InfobipMobilemessaging.getUser();
+user.customAttributes = {
       'alList': [
         {
           'alDate': '2021-10-11',
@@ -288,9 +285,13 @@ User user = {
           'alDecimal': 0.66
         }
       ]
-    }};
+    };
 
-InfobipMobilemessaging.saveUser(user);
+try {
+    await InfobipMobilemessaging.saveUser(user);
+} on PlatformException catch (e) {
+    // handle error
+}
 ```
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
@@ -311,9 +312,8 @@ Mobile implementation specifics:
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
 
 ```dart
-User user = {
-    tags: ['Promotions', 'Transactions']
-};
+var user = await InfobipMobilemessaging.fetchUser();
+user.tags?.add('another tag');
 
 InfobipMobilemessaging.saveUser(user);
 ```

@@ -25,13 +25,15 @@ This will create a new custom notification channel with a given `notificationCha
 ## Add a sound file to the application project
 Place custom sound files in your project in `res/raw` directory. If the folder does not exist, create it. Make sure that your file is in one of the [supported audio formats](https://developer.android.com/guide/topics/media/media-formats.html#audio-formats).
 
-## Why don't I hear my custom sound?
+## Send message
+In order for custom notification sound to be played by the OS, you need to [send message by API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications) with the name of the sound (with or without extension) by using `soundName` parameter in `options`, or [Portal](https://portal.infobip.com/) by filling `Sound name` field in Advanced Settings -> Notification Settings -> Standard -> Play Sound on Device .
 
+## Why don't I hear my custom sound?
 MobileMessaging SDK builds a notification in the notification center by using default device sound. Default sound is played if:
-- custom sound name isn't set in the send message API request
+- custom sound name isn't set
 
 Sound will not be played if:
-- sound file name targeted by the API is invalid (valid name: `my_sound.wav`)
+- sound file is not found by the provided name (valid name: `my_sound.wav`)
 - sound file is not valid, e.g., the file has a wrong extension
 
 > NOTE: Prerequisite for playing any sound is that the sound is enabled for both, a device and your application.
