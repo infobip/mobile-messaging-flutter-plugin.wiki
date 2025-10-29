@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `8.x.x` to `9.1.x`](#migration-from-60x-to-80x)
 * [Migration from `6.0.x` to `8.0.x`](#migration-from-60x-to-80x)
 * [Migration from `5.0.x` to `6.0.x`](#migration-from-50x-to-60x)
 * [Migration from `3.0.x` to `4.0.x`](#migration-from-30x-to-40x)
@@ -9,6 +10,10 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `8.x.x` to `9.1.x`
+
+Since 9.1.0, the iOS deployment target has been increased from iOS 13 to iOS 15.
 
 ## Migration from `6.0.x` to `8.0.x`
 
