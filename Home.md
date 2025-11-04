@@ -42,3 +42,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to create an Android notification channel with a custom sound](How-to-create-android-notification-channel-with-custom-sound)
 * [How to integrate the Infobip Mobile Messaging SDK with another push notifications provider](How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider)
 * [Notification Service Extension not displaying images](Notification-Service-Extension-not-displaying-image)
+* [Which dependencies does Flutter plugin use?](Which-dependencies-does-Flutter-plugin-use)
