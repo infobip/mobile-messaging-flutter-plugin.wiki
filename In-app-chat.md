@@ -277,6 +277,9 @@ We offer an example on chat customization in the [example application](https://g
   - `chatInputSeparatorLineColor` -- in hex format, color of a separator between the chat and the chat input
   - `chatInputSeparatorLineVisible` -- boolean indicating if separator line is visible
   - `chatInputCursorColor` -- in hex format, color of chat input cursor
+  - `chatInputCharCounterTextAppearance` -- text appearance for char counter (Android only)
+  - `chatInputCharCounterDefaultColor` -- in hex format, color for char counter when count is in limit
+  - `chatInputCharCounterAlertColor` -- in hex format, color for char counter when count is out of limit
   - `shouldHandleKeyboardAppearance` -- iOS only. This parameter defines if the displacement of chat content when the keyboard appears (or disappears) needs to be handled by native input, or left to Flutter. Default is true. As general rule, calls to showChat() will need it enabled, while use of ChatView() will need it disabled.
 
 ## ToolbarCustomization fields
