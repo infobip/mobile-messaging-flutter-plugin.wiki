@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `9.2.x` to `9.3.0`](#migration-from-92x-to-930)
 * [Migration from `8.x.x` to `9.1.x`](#migration-from-60x-to-80x)
 * [Migration from `6.0.x` to `8.0.x`](#migration-from-60x-to-80x)
 * [Migration from `5.0.x` to `6.0.x`](#migration-from-50x-to-60x)
@@ -10,6 +11,42 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `9.2.x` to `9.3.0`
+
+Since version 9.3.0, the `logging` parameter has been moved from iOS-specific settings to the top-level configuration, making it available for both iOS and Android platforms.
+
+### Logging configuration change
+
+**Before:**
+```dart
+Configuration(
+    applicationCode: '<Your Application Code>',
+    iosSettings: IOSSettings(
+        logging: true,
+        // iOS specific configuration
+    ),
+    androidSettings: AndroidSettings(
+        // Android specific configuration
+    ),
+)
+```
+
+**After:**
+```dart
+Configuration(
+    applicationCode: '<Your Application Code>',
+    logging: true,
+    iosSettings: IOSSettings(
+        // iOS specific configuration
+    ),
+    androidSettings: AndroidSettings(
+        // Android specific configuration
+    ),
+)
+```
+
+The logging feature now works on both iOS and Android, forwarding platform native logs to Flutter's console. For more information, see [How to enable logging](How-to-enable-logging).
 
 ## Migration from `8.x.x` to `9.1.x`
 
