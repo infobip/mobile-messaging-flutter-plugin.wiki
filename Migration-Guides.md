@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `9.3.x` to `9.4.0`](#migration-from-93x-to-940)
 * [Migration from `9.2.x` to `9.3.0`](#migration-from-92x-to-930)
 * [Migration from `8.x.x` to `9.1.x`](#migration-from-60x-to-80x)
 * [Migration from `6.0.x` to `8.0.x`](#migration-from-60x-to-80x)
@@ -11,6 +12,10 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `9.3.x` to `9.4.0`
+
+See the detailed migration guide: [Migration from 9.3.x to 9.4.0](Migration-from-9.3.x-to-9.4.0)
 
 ## Migration from `9.2.x` to `9.3.0`
 
@@ -117,7 +122,7 @@ mobileMessaging.setupiOSChatSettings({
         navigationBarColor: '#FFFF00',
         navigationBarTitleColor: '#FF0000',
 })
-``` 
+```
 with:
 ```dart
 MobileMessaging.setupChatSettings(
@@ -130,7 +135,7 @@ MobileMessaging.setupChatSettings(
 ```
 this settings will be applied for both platform instead of iOS only.
 
-__Notice__:  If you used Android settings in the styles.xml, they will be overridden by `Mobile Messaging.setup ChatSettings` method. 
+__Notice__:  If you used Android settings in the styles.xml, they will be overridden by `Mobile Messaging.setup ChatSettings` method.
 
 ## Migration from `0.8.x` to `0.9.x`
-Added option to register to `POST_NOTIFICATIONS` [permission for Android 13](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Android-13-Notification-Permission-Handling). 
+Added option to register to `POST_NOTIFICATIONS` [permission for Android 13](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Android-13-Notification-Permission-Handling).
