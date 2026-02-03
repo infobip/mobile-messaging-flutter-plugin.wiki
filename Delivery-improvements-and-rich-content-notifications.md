@@ -20,19 +20,22 @@ With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich N
 
 As a prerequisite, you need to register a new App Group with a unique **App Group Id** on this site: https://developer.apple.com/account/ios/identifier/applicationGroup. The App Group is needed for your application and notification extension to exchange important data via shared data container, remember this ID for further integration steps.
 
+> ### Notice 
+> Starting from version 1.0.0 of [mmine](https://rubygems.org/gems/mmine/versions/1.0.0) tool, you no longer need to pass Application Code
+> as a parameter to `mmine integrate` command.
+
 ### Setting up Xcode project
 
-1. Install and run Ruby Gem [mmine](https://rubygems.org/gems/mmine/versions/0.12.0), passing appropriate parameters:
+1. Install and run Ruby Gem [mmine](https://rubygems.org/gems/mmine/versions/1.0.0), passing appropriate parameters:
     
     ```bash
     $ sudo gem install mmine
     $ mmine integrate \
-    --application-code <your Push Application Code from Infobip portal> \
     --project <absolute path to your Xcode project (.xcodeproj file)> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target> \
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
 2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
 
