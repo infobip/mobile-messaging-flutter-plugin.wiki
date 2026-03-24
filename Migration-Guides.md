@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `9.6.x` to `9.7.x`](#migration-from-96x-to-97x)
 * [Migration from `9.3.x` to `9.4.0`](#migration-from-93x-to-940)
 * [Migration from `9.2.x` to `9.3.0`](#migration-from-92x-to-930)
 * [Migration from `8.x.x` to `9.1.x`](#migration-from-60x-to-80x)
@@ -12,6 +13,56 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `9.6.x` to `9.7.x`
+
+- The extension no longer imports the full `MobileMessaging` SDK. Instead, it uses the standalone `MobileMessagingNotificationExtension` module.
+- The `mmine` Ruby Gem (version 2.0.0+) now generates extension code that imports `MobileMessagingNotificationExtension` instead of `MobileMessaging`.
+- The `--application-code` and `--static-linkage` flags have been removed from `mmine` — they are no longer needed.
+
+### Migration steps
+
+#### 1. Update the Infobip Mobile Messaging Flutter Plugin version to the latest one
+
+Update pubspec.yaml — change the version constraint for the package, e.g.:  
+```yaml
+      dependencies:                          
+        infobip_mobilemessaging: ^9.7.x  
+```                         
+
+#### 2. Update/install mmine gem
+
+```bash
+$ sudo gem install mmine
+```
+
+Verify you have version **2.0.0** or later:
+```bash
+$ gem list mmine
+```              
+            
+#### 3. Remove the old Notification Service Extension
+
+In Xcode:
+1. Select the `MobileMessagingNotificationServiceExtension` target in your project navigator.
+2. Delete the target (select the target, press **Delete** or right-click > Delete).
+3. Remove all files associated with the extension group: `NotificationService.swift`, `Info.plist`, and the `.entitlements` file.
+4. Remove the extension target entry from your Podfile (the block containing `MobileMessagingNotificationExtension` or `inherit! :search_paths`), then run `pod deintegrate` followed by `pod install` to clean up stale build settings.                           
+
+#### 4. Re-integrate the extension
+
+Follow the [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications) guide to set up the new extension using `mmine integrate`.
+
+### Custom NotificationService.swift
+
+If you have customised your `NotificationService.swift` (e.g. modifying notification content, handling badge counts, or supporting multiple push providers), you will need to update your code after re-integration:
+
+| Old (9.6.x) | New (9.7.x) |
+| --- | --- |
+| `import MobileMessaging` | `import MobileMessagingNotificationExtension` |
+| `MM_MTMessage.isCorrectPayload(userInfo)` | `MobileMessagingNotificationServiceExtension.isCorrectPayload(userInfo as? [String: Any] ?? [:])` |
+
+The `MobileMessagingNotificationServiceExtension.didReceive` and `serviceExtensionTimeWillExpire` APIs remain the same.
 
 ## Migration from `9.3.x` to `9.4.0`
 
