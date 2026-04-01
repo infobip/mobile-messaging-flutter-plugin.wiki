@@ -21,7 +21,7 @@
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize
 towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see
-at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
+at [Customer Profiles section (formerly People section)](https://portal.infobip.com/people/people) at Infobip Portal.
 
 <img src="images/UserAndInstallation.png" alt="Searching for user profile">
 
@@ -173,7 +173,7 @@ try {
         break;
       case 'AMBIGUOUS_PERSONALIZE_CANDIDATES':
         {
-          //several People profiles satisfy supplied user identity, check at Customer Portal
+          //several Customer Profiles (formerly People profiles) satisfy supplied user identity, check at Customer Portal
         }
         break;
       default:

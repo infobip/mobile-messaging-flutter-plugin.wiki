@@ -420,7 +420,7 @@ InfobipMobilemessaging.setLanguage("es");
 ```
 
 # Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Conversations via the Mobile Messaging SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent data will overwrite the previously sent contextual data.
+It is possible to send contextual data / metadata to Infobip’s Inbox (formerly Conversations) via the Mobile Messaging SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent data will overwrite the previously sent contextual data.
 
 There are two possible scenarios:
 

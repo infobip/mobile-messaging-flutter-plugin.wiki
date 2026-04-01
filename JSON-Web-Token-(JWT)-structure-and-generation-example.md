@@ -25,7 +25,7 @@ JWTs can be generated in multiple ways using different tools. Below are minimal 
 - The `keyId` and `secretKeyHex` parameters can be obtained by using the copy icon in the **_JWT private keys_** section of the App Profile page:
 <center><img src="images/SecretKeyCopyAction.png" alt="Secret key - copy action"></center>
 
-- The `externalPersonId` parameter uniquely identifies the person in CDP. This should be known by your backend before the token is generated.
+- The `externalPersonId` parameter uniquely identifies the person in Customer Profiles (formerly CDP). This should be known by your backend before the token is generated.
 
 #### Java Example
 The Java example below uses the `nimbus-jose-jwt` dependency. Java 17 or later is required due to the use of the `HexFormat` class.
@@ -50,7 +50,7 @@ public class JwtComposer {
         JWTClaimsSet claimsSet = new JWTClaimsSet.Builder()
                 .claim("typ", "Bearer")                                     // Mandatory. Type of the token
                 .jwtID(UUID.randomUUID().toString())                        // Mandatory. Unique ID of this token
-                .subject(externalPersonId)                                  // Mandatory. External Person Id identifying the person in CDP
+                .subject(externalPersonId)                                  // Mandatory. External Person Id identifying the person in Customer Profiles (formerly CDP)
                 .issuer(applicationCode)                                    // Mandatory. Identifier of the issuer. Value is specific to the customer
                 .issueTime(new Date())                                      // Mandatory. When this token was issued
                 .expirationTime(Date.from(Instant.now().plusMillis(15000))) // Mandatory. When this token should be invalidated
@@ -76,7 +76,7 @@ function generateSignedJWT(keyid, secretKeyHex, applicationCode, externalPersonI
     const payload = {
         typ: 'Bearer',                     // Mandatory. Type of the token
         jti: uuid.v4(),                    // Mandatory. Unique ID of this token
-        sub: externalPersonId,             // Mandatory. External Person Id identifying the person in CDP
+        sub: externalPersonId,             // Mandatory. External Person Id identifying the person in Customer Profiles (formerly CDP)
         iss: applicationCode,              // Mandatory. Identifier of the issuer. Value is specific to the customer
         iat: timestamp,                    // Mandatory. When this token was issued
         exp: timestamp + 15,               // Mandatory. When this token should be invalidated
