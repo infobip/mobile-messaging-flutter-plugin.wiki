@@ -13,6 +13,7 @@
         + [Depersonalization](#depersonalization)
         + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
         + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
+        + [Personalize and set installation as primary](#personalize-and-set-installation-as-primary)
     * [Standard attributes](#standard-attributes)
     * [Custom attributes](#custom-attributes-1)
     * [Tags](#tags)
@@ -156,7 +157,7 @@ var userAttributes = {
     'birthday': "1968-02-10",
     'tags': ["Promotions", "Transactions"],
 };
-var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: userAttributes, forceDepersonalize: true);
+var personalizeContext = PersonalizeContext(userIdentity: user, userAttributes: userAttributes, forceDepersonalize: true, keepAsLead: false, setDeviceAsPrimary: false);
 try {
     InfobipMobilemessaging.personalize(personalizeContext);
 } on PlatformException catch (e) {
@@ -242,9 +243,25 @@ await InfobipMobilemessaging.personalize(
           userIdentity: userIdentity,
           userAttributes: null,
           forceDepersonalize: true,
-          keepAsLead: true
+          keepAsLead: true,
         ),
       );
+```
+
+#### Personalize and set installation as primary
+
+You can mark this installation as primary at the same time as personalizing it by setting `setDeviceAsPrimary` to `true`. This is equivalent to setting `isPrimaryDevice` via `saveInstallation` after personalization, but does it in a single request.
+
+```dart
+var userIdentity = UserIdentity(externalUserId: 'ExternalId');
+await InfobipMobilemessaging.personalize(
+    PersonalizeContext(
+        userIdentity: userIdentity,
+        userAttributes: null,
+        forceDepersonalize: true,
+        setDeviceAsPrimary: true,
+    ),
+);
 ```
 
 ### Standard attributes
