@@ -63,25 +63,22 @@ We offer, within the app in `Example/ios`, a podfile example with all the needed
 
 # Configuration Setup
 
-In a similar manner as MobileMessaging requires from you to set the `applicationCode` in the configuration, WebRTCUI requires a WebRTC Push `configurationId`. You need to define your setup through our REST API as described below:
+In a similar manner as MobileMessaging requires from you to set the `applicationCode` in the configuration, WebRTCUI requires a WebRTC Push `configurationId`. You need to define your setup as described below:
 
-1. Create your WebRTC application entity with our [Platform API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Some comments:
-   * Both the `applicationName` and the `applicationId` are entirely up to you, so choose values that you will be able to recognise in the future (for example, a name to identify mobile apps, or customers). The only requirement for the values (that can be equal) is for them to be URL encodable. Also note that two WebRTC applications cannot have the same name and ID.
-   * Remember/copy the `applicationId` that you defined, as it will be needed in the next step.
+1. Create your WebRTC configuration in Infobip's Portal, inside the [Voice and WebRTC section](https://portal.infobip.com/channels-and-numbers/channels/voice-and-webrtc/webrtc/push-configurations). Alternatively, you can deal with the creation and maintenance of your configuration using the [dedicated Rest API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration).
 
-2. Create your WebRTC Push configuration with the [dedicated Rest API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration). Some explanation on the body parameters:
-   * The `applicationId` needs to match the value you defined in the previous point. There is a pairing of 1 `applicationId` to 1 `configurationId`, so be careful when doing a POST over this API as you may overwrite existing values unknowingly.
-      * iOS only:
-         * `apnsCertificatePassword` is entirely optional, though it is recommended as it increases the security (e.g., if your Infobip credentials are compromised, the certificate's credentials won't be).
-         * `apnsCertificateFileName` is for you to recognise the configuration in the future (for example, you can define it as _mySandboxCert.p12_ or _myProdCert.p12_, depending on your APNS certificate). This certificate filename has no other function but readability; it doesn't need to match your actual filename.
-         * `apnsCertificateFileContent` is the string base64 value of your p12 certificate. There are many ways to convert from p12 to base64 formats, but one easy way on Mac OS, that would read your p12 file in the desktop, and write the base64 in a text file also in desktop, is:
-          ```swift
-            cat ~/Desktop/mySandboxCert.p12 | base64 > ~/Desktop/myCertTextfile
-          ``` 
-      * Android only:
-         * `fcmServerKey` you can obtain your Firebase Cloud Messaging server key by this [guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging).
+2. * iOS only:
+      - Enable "iOS notifications" in your configuration, and upload the APNS certificate (p12) file belonging to your iOS application. You are free to reuse the same p12 you used in the step 1 of the *Quick start guide*. **Very important**: keep in mind the nature of the environment you need: production p12 is to be used for the Apple Store (and TestFlight), and a debug/sandboxing one is meant only for your local development. Also, remember that **the certificate will need to be updated before its expiration**.
+      - The APNS password here is entirely optional, but recommended as it increases the security (i.e: if your Infobip credentials are compromised, the certificate's won't). Adding a configuration name is also recommended, as it can help avoiding mistakes when you create multiple applications and environments.            
+      - If you want to create the configuration using the REST API, the _apnsCertificateFileContent_ value is the string base64 value of your p12 certificate. There are many ways to convert from p12 to base64 formats. An easy one is with the following command, adapted to your file name:
+```swift
+cat mySandboxCert.p12 | base64 > myCertTextfile
+```
 
-3. Copy the `configurationId` you received in the steps above into your code, as seen here:
+3. * Android only:
+      - `fcmServerKey` you can obtain your Firebase Cloud Messaging server key by this [guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging)
+
+4. Copy the `configurationId` you received in the steps above into your code, as seen here:
 
     ```dart
     Configuration(

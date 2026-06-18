@@ -20,6 +20,7 @@
 - [Authenticated chat](#authenticated-chat)
 - [Chat and push notifications](#chat-and-push-notifications)
 - [Handle chat errors](#handle-chat-errors)
+- [Voice and video calls](#voice-and-video-calls)
 - [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/How-to-start-Example-app)
 - [Troubleshooting](#troubleshooting)
 
@@ -555,6 +556,10 @@ InfobipMobilemessaging.stopConnection();
 // When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking:
 InfobipMobilemessaging.restartConnection();
 ```
+
+# Voice and video calls
+
+A chat user can receive voice and video calls, triggered by [Infobip Inbox](https://www.infobip.com/docs/inbox) agents, if your account and mobile app are properly configured for WebRTC. In order to apply the needed setup, please follow the guide and instructions of our [WebRTCUI component](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/webrtc-calls-and-ui). 
 
 # Troubleshooting
 
