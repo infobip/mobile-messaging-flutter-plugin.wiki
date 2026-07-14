@@ -6,6 +6,7 @@
   - [Events](Events)
   - [Personalization implementation for mobile apps with authorization](Personalization-implementation-for-mobile-apps-with-authorization)
   - [User data authorization](User-data-authorization)
+  - [Application code change behavior](Application-code-change-behavior)
 * Messages and notifications management
   - [Message storage](Message-storage)
   - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
