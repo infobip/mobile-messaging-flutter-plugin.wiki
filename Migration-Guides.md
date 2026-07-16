@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `9.8.x` to `9.9.x`](#migration-from-98x-to-99x)
 * [Migration from `9.6.x` to `9.7.x`](#migration-from-96x-to-97x)
 * [Migration from `9.3.x` to `9.4.0`](#migration-from-93x-to-940)
 * [Migration from `9.2.x` to `9.3.0`](#migration-from-92x-to-930)
@@ -13,6 +14,11 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `9.8.x` to `9.9.x`
+
+Since 9.9.0, `Configuration.inAppChatCustomization` deprecated field was removed from configuration options. Use `InfobipMobilemessaging.setChatCustomization(ChatCustomization)` and 
+`InfobipMobilemessaging.setWidgetTheme('themeName')` instead to customise InAppChat.
 
 ## Migration from `9.6.x` to `9.7.x`
 
