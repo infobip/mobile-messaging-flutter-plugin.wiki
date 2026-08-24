@@ -41,12 +41,14 @@ As a return for a call to `fetchInboxMessages` or `fetchInboxMessagesWithoutToke
     {
       "messages": "<# list of messages #>",
       "countTotal":1,
-      "countUnread":0
+      "countUnread":0,
+      "countTotalFiltered":1,
+      "countUnreadFiltered":0
   }
 ```
 
-So, as a result, aside of list of messages, you will also receive two additional fields:
-`countTotal` and `countUnread`.
+In addition to the list of messages, the API response includes four additional fields:
+`countTotal`, `countUnread`, `countTotalFiltered` and `countUnreadFiltered`.
 
 You can access fields in response as:
 ```dart
@@ -57,6 +59,7 @@ You can access fields in response as:
 
     if (inbox.messages.isNotEmpty) {
         log('Inbox has ${inbox.countTotal} messages, first message has ${inbox.messages[0].topic} topic');
+        log('Filtered total: ${inbox.countTotalFiltered}, filtered unread: ${inbox.countUnreadFiltered}');
     }
 ```
 
@@ -109,6 +112,7 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         fromDateTime: DateTime(2024, 03, 13, 0, 0, 0),
         toDateTime: DateTime(2024, 03, 15, 0, 0, 0),
         topic: null,
+        topics: null,
         limit: null,
     );
     
@@ -118,13 +122,14 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         filterOptions);
 ```
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied. **Important:** `topic` and `topics` are mutually exclusive — if `topic` is provided, `topics` must be null, and vice versa.
 
 ```dart
     var filterOptions = FilterOptions(
       fromDateTime: null,
       toDateTime: null,
       topic: 'myPromoTopic',
+      topics: null,
       limit: null,
     );
 
@@ -134,7 +139,28 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         filterOptions);
 ```
 
-- limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
+- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics in the same place. By default, or in case of `null`, filter by topics is not applied. **Important:** `topic` and `topics` are mutually exclusive — if `topics` is provided, `topic` must be null, and vice versa.
+
+```dart
+    var filterOptions = FilterOptions(
+      fromDateTime: null,
+      toDateTime: null,
+      topic: null,
+      topics: ['myPromoTopic', 'myOffersTopic'],
+      limit: null,
+    );
+
+    var inbox = await InfobipMobilemessaging.fetchInboxMessages(
+        '<# token - your JWT in Base64 #>',
+        '<# externalUserId - some user Id #>',
+        filterOptions);
+```
+
+> Important: When using single topic filtering without specifying a limit, the default limit is 20 messages.
+> When using multiple topics filtering, no default limit is applied unless explicitly specified.
+> When a limit is specified with multiple topics, it applies to the total number of messages returned, not per topic.
+
+- limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum (applies to default no-topic and single-topic filtering only; multi-topic filtering has no implicit limit). This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
 
 ```dart
     var inboxMessages = [];
@@ -143,13 +169,14 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
       fromDateTime: null,
       toDateTime: toDateTime,
       topic: null,
+      topics: null,
       limit: 10,
     );
 
     var inbox = await InfobipMobilemessaging.fetchInboxMessages(
         '<# token - your JWT in Base64 #>',
         '<# externalUserId - some user Id #>',
-        filterOptions);
+        chunkMessagesFilter);
     
     for (var i in inbox.messages) {
       // do something
