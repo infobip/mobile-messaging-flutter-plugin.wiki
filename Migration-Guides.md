@@ -1,4 +1,6 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `9.10.x` to `10.0`](#migration-from-910x-to-100)
+* [Migration from `9.9.x` to `9.10.x`](#migration-from-99x-to-910x)
 * [Migration from `9.8.x` to `9.9.x`](#migration-from-98x-to-99x)
 * [Migration from `9.6.x` to `9.7.x`](#migration-from-96x-to-97x)
 * [Migration from `9.3.x` to `9.4.0`](#migration-from-93x-to-940)
@@ -14,6 +16,28 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `9.10.x` to `10.0`
+
+Since 10.0.0, the iOS side of the plugin supports **Swift Package Manager (SPM)** as an alternative to CocoaPods. This is an additive change, as existing CocoaPods-based apps keep working with no changes required. The plugin will still get CocoaPods updates until the CocoaPods Trunk is scheduled to become permanently read-only on December 2nd, 2026.
+
+If you'd like to move your app to SPM, see the full guide: [Swift Package Manager integration](Swift-Package-Manager-integration).
+
+### Breaking change: `compileSdkVersion` bumped to 37 (Android)
+
+The native Android SDK dependency was updated to 16.1.0, which requires `compileSdkVersion 37` (Android 17). Both the plugin's own `android/build.gradle` and generated app projects now compile against API 37.
+
+#### Migration steps
+
+1. Update your app to the plugin's Android 17 requirements: make sure `compileSdkVersion`/`targetSdkVersion` in `android/app/build.gradle` are at least `37`, and that your Android Gradle Plugin/Gradle versions support it.
+2. Install the exact `Android SDK Platform 37` (revision `37.0`) package:
+   - In Android Studio: **Settings/Preferences > Languages & Frameworks > Android SDK > SDK Platforms**, check **Show Package Details** (bottom right), expand **Android API 37.0**, check **Android SDK Platform 37**, then **Apply**.
+   - Or via command line: `sdkmanager "platforms;android-37.0"`.
+3. If your app uses Mobile Messaging notification flows, in-app chat, or Infobip RTC calls, validate the upgrade on Android 17 devices and review any permission or lifecycle assumptions in your app code.
+
+## Migration from `9.9.x` to `9.10.x`
+
+Since 9.10.0, Inbox messages can be filtered by multiple topics at once. There are no breaking changes, as this is an additive change and no migration steps are required. See [Inbox](Inbox) for more info.
 
 ## Migration from `9.8.x` to `9.9.x`
 

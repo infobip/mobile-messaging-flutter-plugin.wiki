@@ -18,6 +18,7 @@
 * [Privacy settings](Privacy-settings)
 * [In-app chat](In-app-chat)
 * [WebRTC Calls and UI](webrtc-calls-and-ui)
+* [Swift Package Manager integration](Swift-Package-Manager-integration)
 * [Migration Guides](Migration-Guides)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
