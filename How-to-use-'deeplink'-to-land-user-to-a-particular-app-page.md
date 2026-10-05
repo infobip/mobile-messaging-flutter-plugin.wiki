@@ -7,7 +7,7 @@ It uses references to Example app, to configure it for your applicationCode use 
 # How to send deep link over push message
 
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation:
-`com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `screen_one`, `screen_two`. And then it will be possible to send deep link over push message and to handle `notificationTapped` event.
+`com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `screen_one`, `screen_two`. And then it will be possible to send deep link over push message or in-app message and to handle `notificationTapped` and `actionTapped` events.
 
 To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/screen_one`
 
@@ -54,26 +54,45 @@ Widget build(BuildContext context) {
 In the Example app `handleDeeplinkEvent` method is implemented in [homepage.dart](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/lib/screens/homepage.dart) 
 
 ```dart
-_handleDeeplinkEvent(Message message) {
+void _handleDeeplinkEvent(Message message) {
+  final deeplink = message.deeplink?.trim();
+  if (deeplink == null || deeplink.isEmpty) {
+    return;
+  }
+  // the deeplink comes from the message payload, never let a malformed value throw inside the event callback
+  // (Uri.tryParse() alone is not enough: an invalid percent-escape throws later, when path segments are decoded)
+  final List<String> pathSegments;
+  try {
+    pathSegments = Uri.parse(deeplink).pathSegments;
+  } on FormatException {
+    return;
+  }
   //taking non empty path segments from Url
-  if (message.deeplink != null) {
-    Uri uri = Uri.parse(message.deeplink.toString());
-    List<String> pathSegments = uri.pathSegments;
-    for (var pathSegment in pathSegments) {
-      //opening the desired screen by using navigatorKey
-      navigatorKey.currentState?.pushNamed('/$pathSegment');
-    }
+  for (var pathSegment in pathSegments) {
+    //opening the desired screen by using navigatorKey
+    navigatorKey.currentState?.pushNamed('/$pathSegment');
   }
 }
 ```
 
-## Handle deeplink on `notificationTapped` event.
+## Handle deeplink on `notificationTapped` and `actionTapped` events.
+Depending on what the user taps, the `message` with the `deeplink` is delivered through one of two different events, so **both** need to be handled:
+
+| Event                | Triggered by                                                                                                                              |
+|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------|
+| `notificationTapped` | Tap on a push notification, tap on a banner in-app message                                                                                |
+| `actionTapped`       | Tap on an action button of an [interactive notification](Interactive-notifications), tap on the primary button of a popup / fullscreen in-app message |
+
+> If only one of the events is handled, a deep link delivered through the other one will reach the app but never be acted upon.
+
 ```dart
-InfobipMobilemessaging.on('notificationTapped', _handleDeeplinkEvent);
+InfobipMobilemessaging.on(LibraryEvent.notificationTapped, _handleDeeplinkEvent);
+InfobipMobilemessaging.on(LibraryEvent.actionTapped, _handleDeeplinkEvent);
 ```
-Don't forget to unregister from `notificationTapped` event.
+Don't forget to unregister from the events when the handler is no longer needed.
 ```dart
-InfobipMobilemessaging.unregister('notificationTapped', _handleDeeplinkEvent);
+InfobipMobilemessaging.unregister(LibraryEvent.notificationTapped, _handleDeeplinkEvent);
+InfobipMobilemessaging.unregister(LibraryEvent.actionTapped, _handleDeeplinkEvent);
 ```
 
 ## Handle application opening by the deeplink
