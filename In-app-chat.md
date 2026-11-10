@@ -340,14 +340,33 @@ Once your app has received the push registration, [personalize your customer](ht
 There is also an option to [depersonalize](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Users-and-installations#depersonalization) a customer. This reverts the customer to its original, anonymous state emptying the chat history. This is a common/suggested practice for log-out flows.
 
 # Handle notification taps
-Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
+
+`Configuration.inAppChatPushNavigationEnabled` controls whether tapping a chat push notification navigates to In-app chat automatically. It is `false` by default. With the flag omitted or set to `false`, the tap opens the app without automatically showing the In-app chat screen, so your app can decide where to navigate.
+
+Set the flag to `true` in `Configuration` to enable automatic navigation:
 
 ```dart
-InfobipMobilemessaging.on(
-    LibraryEvent.notificationTapped,
-    (Message message) => {
-          if (message.chat) {print('Chat message tapped')}
-        });
+await InfobipMobilemessaging.init(Configuration(
+  applicationCode: '<Your app code>',
+  inAppChatEnabled: true,
+  inAppChatPushNavigationEnabled: true,
+));
+```
+
+When enabled, a chat push notification tap opens the In-app chat screen. If the notification identifies a thread and the chat is configured for multiple threads, the screen opens in that thread.
+
+### Notification tap event
+
+The plugin emits `LibraryEvent.notificationTapped` when the user taps a notification, whether automatic chat navigation is enabled or disabled. The callback receives a `Message`; check its `chat` field to recognize a chat notification.
+
+When automatic navigation is disabled, you can use this event to decide whether to show In-app chat or another screen. When automatic navigation is enabled, avoid opening another chat screen from the callback for the same notification.
+
+```dart
+InfobipMobilemessaging.on(LibraryEvent.notificationTapped, (Message message) {
+  if (message.chat == true) {
+    // Handle the chat notification tap if your app manages navigation.
+  }
+});
 ```
 
 # Customize notifications
@@ -571,9 +590,9 @@ If you face any issue using the chat, specially on the first time integration, w
 
 Please re-check the [quick start guide](https://github.com/infobip/mobile-messaging-flutter-plugin#quick-start-guide) and the steps mentioned above. For iOS, specially [the part](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/I-don't-receive-push-notifications) about the difference between Sandbox and Production environments, and how they need different p12 files uploaded to Infobip's web portal for Apple push notification's to work.
 
-2. When a chat push notification is tapped, the app is invoked, and remains wherever it previously was - but I want it to display the chat related to the push notification I tapped.
+2. How does a chat push notification open a particular chat thread?
 
-InAppChat cannot present itself: if needs the parent application (your app) to present it. So, when a push notification is tapped, your app needs to recognise that event, and present the chat if you wish so. You can detect when a push notification is tapped, its nature and content, by listening to our [library-events](https://github.com/infobip/mobile-messaging-flutter-plugin/wiki/Library-events). For this case, the event you are looking for is called 'notificationTapped'.
+See [Handle notification taps](#handle-notification-taps) for automatic navigation and the `notificationTapped` event.
 
 3. The chat content appears blank, and the text input fields is disabled.
 
