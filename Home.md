@@ -26,6 +26,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Inbox](Inbox)
   - [Inbox authorization](Inbox-authorization)
 * [Privacy settings](Privacy-settings)
+* [Trusted Domains Security](Trusted-Domains-Security)
 * [In-app chat](In-app-chat)
 * [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Swift Package Manager integration](Swift-Package-Manager-integration)

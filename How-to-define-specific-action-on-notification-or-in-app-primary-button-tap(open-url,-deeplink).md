@@ -39,7 +39,11 @@ Will be opened automatically without additional coding for both iOS and Android 
 
 ### Opening of particular mobile app screen over deeplink
 
-[How to use "deeplink" to land user to a particular app page?](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
+[How to use "deeplink" to land user to a particular app page?](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
+
+## Security
+
+For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-Domains-Security) for more information.
 
 ## Message object
 

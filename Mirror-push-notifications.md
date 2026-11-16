@@ -81,9 +81,11 @@ The following on-tap actions are supported for the Banner and for the action but
 
 - Open URL in browser
 - Open URL within the webView
-- [Open page in mobile app](How-to-use-"deeplink"-to-land-user-to-a-particular-app-page?)
+- [Open page in mobile app](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
 
-More information can be found on the [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
+More information can be found on the [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink))
+
+> **Security Note**: For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-Domains-Security) for more information.
 
 Additionally, MobileMessaging plugin will trigger:
 
