@@ -45,6 +45,11 @@ Will be opened automatically without additional coding for both iOS and Android 
 
 For enhanced security when opening URLs, you can configure trusted domains to restrict which URLs the SDK is allowed to open. See [Trusted Domains Security](Trusted-Domains-Security) for more information.
 
+Trusted domains apply only to URLs the SDK opens itself (webView and browser actions). Deeplinks and `customPayload` are delivered to your app in the `notificationTapped` / `actionTapped` events and handled by your own code, which is where they should be validated:
+- Deeplinks: in your [deeplink handler](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page), navigate only to known routes of your application.
+- URLs from `customPayload`: check the scheme and host before opening them (e.g. with `launchUrl`) or loading them into your own WebView.
+- `customPayload` values come from the message sender: treat them as untrusted input and validate types and values before using them.
+
 ## Message object
 
 `message` object will contain following fields, depending on action, which is used.
