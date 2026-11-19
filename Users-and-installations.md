@@ -216,6 +216,8 @@ InfobipMobilemessaging.depersonalizeInstallation(pushRegId);
 * you want logged out (signed out) user to still receive broadcast notifications (if not, you need
   to [disable push registration](#enablingdisabling-push-registration))
 
+To configure app-managed FCM token handling on Android, see [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization).
+
 #### Personalize with force depersonalization
 
 If you want previous personalization to be reset, in other words, depersonalize this particular installation, provide a special argument `forceDepersonalize`:

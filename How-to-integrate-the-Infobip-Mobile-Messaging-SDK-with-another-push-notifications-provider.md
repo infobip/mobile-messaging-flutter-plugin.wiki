@@ -21,6 +21,10 @@ dependencies {
 }
 ```
 
+### FCM token lifecycle
+
+If your application or another push provider manages the shared FCM token, see [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization) for the Flutter configuration option and a link to the native SDK guide.
+
 ### Push Notification Permission Handling
 Infobip Mobile Messaging SDK won't automatically ask for push notification permission on Android 13 and above. If you want to 
 use Infobip Mobile Messaging SDK to ask for push notification permission, you can check [this guide](Android-13-Notification-Permission-Handling).
