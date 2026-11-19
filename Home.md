@@ -43,6 +43,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-'deeplink'-to-land-user-to-a-particular-app-page)
 * [Applying Firebase configuration in MobileMessaging Flutter plugin](Applying-Firebase-configuration-in-MobileMessaging-Flutter-plugin)
 * [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
+* [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 * [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
 * [How to create an Android notification channel with a custom sound](How-to-create-android-notification-channel-with-custom-sound)
 * [How to integrate the Infobip Mobile Messaging SDK with another push notifications provider](How-to-integrate-the-Infobip-Mobile-Messaging-SDK-with-another-push-notifications-provider)
