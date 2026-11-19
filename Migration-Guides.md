@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `10.4.x` to `10.5.x`](#migration-from-104x-to-105x)
 * [Migration from `9.10.x` to `10.0`](#migration-from-910x-to-100)
 * [Migration from `9.9.x` to `9.10.x`](#migration-from-99x-to-910x)
 * [Migration from `9.8.x` to `9.9.x`](#migration-from-98x-to-99x)
@@ -16,6 +17,10 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `10.4.x` to `10.5.x`
+
+Since 10.5.0, Inbox messages can be fetched page by page with the new `FilterOptions.cursor` and `Inbox.nextCursor`, and deleted with the new `deleteInboxMessages` and `deleteInboxMessagesWithoutToken` APIs. There are no breaking changes, as these are additive changes and no migration steps are required: fetches without a `cursor` keep returning the first page of messages. See [Pagination](Inbox#pagination) and [Deleting Inbox messages](Inbox#deleting-inbox-messages) for more info.
 
 ## Migration from `9.10.x` to `10.0`
 

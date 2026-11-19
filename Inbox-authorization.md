@@ -22,6 +22,8 @@ before Inbox request:
 
 <img src="images/JwtAuthorizationFlowDiagram.png" alt="Jwt authorization flow diagram">
 
+The same JWT is used for fetching and deleting the user's Inbox messages. When the token expires, obtain a new one for the same user before calling the plugin again.
+
 ### Required structure of JWT
 
 The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example) article.
