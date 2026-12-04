@@ -20,7 +20,44 @@
 
 ## Migration from `10.4.x` to `10.5.x`
 
-Since 10.5.0, Inbox messages can be fetched page by page with the new `FilterOptions.cursor` and `Inbox.nextCursor`, and deleted with the new `deleteInboxMessages` and `deleteInboxMessagesWithoutToken` APIs. There are no breaking changes, as these are additive changes and no migration steps are required: fetches without a `cursor` keep returning the first page of messages. See [Pagination](Inbox#pagination) and [Deleting Inbox messages](Inbox#deleting-inbox-messages) for more info.
+### Breaking change for `ChatViewController`
+
+In 10.5.0, the following `ChatViewController` methods return `Future<void>`.
+
+- `setLanguage(language)`
+- `sendContextualData(data, allMultiThreadStrategy)`
+- `setWidgetTheme(widgetTheme)`
+- `sendChatMessageDraft(draft)`
+- `sendChatMessage(message)`
+- `sendChatAttachment(attachment)`
+
+Keep the existing method names and arguments. To wait for the native response, make the calling function or callback `async` and `await` the method. Use `try` and `catch` around the awaited call to handle a `PlatformException`.
+
+**Before (10.4.x)**
+
+```dart
+void setChatLanguage(ChatViewController controller, String language) {
+  controller.setLanguage(language);
+}
+```
+
+**After (10.5.0)**
+
+```dart
+Future<void> setChatLanguage(ChatViewController controller, String language) async {
+  try {
+    await controller.setLanguage(language);
+  } on PlatformException catch (error) {
+    log('Could not set the chat language', error: error);
+  }
+}
+```
+
+Import `PlatformException` from `package:flutter/services.dart` and `log` from `dart:developer`. Update any overrides or test doubles that implement these methods with a `void` return type to return `Future<void>`.
+
+### Inbox pagination and deletion
+
+Since 10.5.0, Inbox messages can be fetched page by page with the new `FilterOptions.cursor` and `Inbox.nextCursor`, and deleted with the new `deleteInboxMessages` and `deleteInboxMessagesWithoutToken` APIs. Existing Inbox calls require no migration. Fetches without a `cursor` keep returning the first page of messages. See [Pagination](Inbox#pagination) and [Deleting Inbox messages](Inbox#deleting-inbox-messages) for more info.
 
 ## Migration from `9.10.x` to `10.0`
 

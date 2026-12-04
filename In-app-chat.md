@@ -81,11 +81,12 @@ You can also monitor chat availability changes in real-time by subscribing to th
 
 In-app chat provides `ChatView` widget where you have much more control over the chat. The widget offers many public functions and properties, such as control over the visibility of navigation toolbar and message input, and the possibility of replacing with your own. Although you have a full control over the chat screen content, there are some steps we recommend you to follow:
 
-Full code of example integration of `ChatView` can be checked in the [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/lib/screens/screen_chat_view.dart).
+Full code of example integration of `ChatView` can be checked in the [Example application](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/lib/screens/chat/screen_chat_view.dart).
 
 1. Create base skeleton of stateful widget and build `ChatView`. `ChatView` constructor optional arguments `withToolbar` and `withInput` allows you to define visibility of navigation toolbar and message input. The only mandatory argument `onNativeViewCreated` callback function provides you with a `ChatViewController`, which offers the public functions to control the chat.
 ```dart
-import 'package:infobip_mobilemessaging/chat_view.dart';
+import 'package:flutter/widgets.dart';
+import 'package:infobip_mobilemessaging/models/chat/chat_view.dart';
 
 class ChatViewDemo extends StatefulWidget {
   const ChatViewDemo({super.key});
@@ -119,13 +120,16 @@ class _ChatViewDemoState extends State<ChatViewDemo> {
   void _onNativeViewCreated(ChatViewController controller) {
     _chatViewController = controller;
   }
+}
 ```
 
 2. Use the `ChatViewController` to subscribe chat events and much more, see [controller public functions](#chatviewcontroller-public-functions) for more details. You can find all chat events in the `ChatViewEvent` class.
 ```dart
 
-import 'package:infobip_mobilemessaging/chat_view.dart';
-import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
+import 'dart:developer';
+
+import 'package:infobip_mobilemessaging/models/chat/chat_view.dart';
+import 'package:infobip_mobilemessaging/models/chat/chat_view_event.dart';
 
 ...
 
@@ -144,6 +148,9 @@ import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
 3. Important note on iOS: when using the ChatView [mentioned here](#display-in-app-chat-view), instead of the chat screen from showChat() method, you need to define, in the chat customisation, the variable `shouldHandleKeyboardAppearance` as false, so it is Flutter the one defining the frames when keyboard appear, and not the native chat. Otherwise, the chat input would be moved up twice.
 
 ## `ChatViewController` public functions
+
+Await chat actions such as `setLanguage()` to wait for the native response and catch platform errors. See the [10.5.0 migration guide](Migration-Guides#breaking-change-for-chatviewcontroller) for an example.
+
 ```dart
   /**
    * Navigates chat from [THREAD] back to [THREAD_LIST] destination in multithread chat.
@@ -157,7 +164,7 @@ import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
    * Set the language of the chat.
    * Parameter [language] in locale format e.g.: en-US
    */
-  void setLanguage(String language);
+  Future<void> setLanguage(String language);
 
   /**
    * Set contextual data of the chat.
@@ -167,7 +174,7 @@ import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
    * Parameter [data] in JSON string format
    * Parameter [allMultiThreadStrategy] multithread strategy flag, true -> ALL, false -> ACTIVE
    */
-  void sendContextualData(String data, bool allMultiThreadStrategy)
+  Future<void> sendContextualData(String data, bool allMultiThreadStrategy);
 
   /**
    * Set the theme of the Livechat Widget.
@@ -177,25 +184,25 @@ import 'package:infobip_mobilemessaging/models/chat_view_event.dart';
    * If you set widget theme before chat is initialized by [InAppChatView.init] the theme will be used once chat is loaded.
    * Parameter [widgetTheme] unique theme name, empty or blank value is ignored.
    */
-  void setWidgetTheme(String widgetTheme);
+  Future<void> setWidgetTheme(String widgetTheme);
 
   /**
    * Sends draft message to be show in chat to peer's chat.
    * Parameter [draft] message to be sent
    */
-  void sendChatMessageDraft(String draft);
+  Future<void> sendChatMessageDraft(String draft);
 
   /**
    * Sends message to the chat.
    * Parameter [message] message to be send, max length allowed is 4096 characters
    */
-  void sendChatMessage(String message);
+  Future<void> sendChatMessage(String message);
 
   /**
    * Sends attachment to the chat.
    * Parameter [attachment] attachment to be send
    */
-  void sendChatAttachment(ChatViewAttachmentData attachment);
+  Future<void> sendChatAttachment(ChatViewAttachmentData attachment);
 
   /**
    * Returns true if chat is synchronized and multithread feature is enabled, otherwise returns false.
