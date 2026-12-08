@@ -1,36 +1,40 @@
 # Swift Package Manager Integration
 
-Starting from plugin version **10.0.0**, the iOS side of the Mobile Messaging Flutter plugin supports **Swift Package Manager (SPM)** as the dependency manager, in addition to the existing CocoaPods integration.
+The Mobile Messaging Flutter plugin supports Swift Package Manager (SPM) on iOS starting with version **10.0.0**. Choose the instructions for the plugin version in your app's `pubspec.yaml`:
 
-> **CocoaPods will still be fully supported until December 2nd, 2026, when CocoaPods Trunk is scheduled to become permanently read-only.** If you are not ready to migrate, you can continue using CocoaPods and will receive all plugin updates as before. Until then, no action is required. After December 2nd, the iOS side of the plugin will only be updated with Swift Package Manager.
+| Plugin version | iOS integration | Swift module for `MobileMessagingPluginApplicationDelegate` when using SPM |
+|---|---|---|
+| [10.x](#swift-package-manager-on-plugin-10x) | SPM or CocoaPods | `infobip_mobilemessaging` |
+| [11.x](#migrating-from-cocoapods-to-spm) | **SPM only** | `MobileMessaging` |
+
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and is not available in plugin 11.0.0 or later. If you're upgrading from 10.x to 11.x, follow the [11.x setup and migration steps](#migrating-from-cocoapods-to-spm). Apps staying on 10.x can [switch to SPM without upgrading the plugin major version](#swift-package-manager-on-plugin-10x).
+
 ---
 
 ## Background
 
-The plugin now ships both a `Package.swift` manifest (for SPM, under `ios/infobip_mobilemessaging/`) and a `.podspec` (for CocoaPods, `ios/infobip_mobilemessaging.podspec`). Which one Flutter's tooling picks depends on whether Swift Package Manager support is enabled for your Flutter installation and whether your app's `ios/` project still has a `Podfile`:
+The plugin ships a `Package.swift` manifest under `ios/infobip_mobilemessaging/`. Flutter wires it into `ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage`, and Xcode fetches `MobileMessaging` and its dependencies from [mobile-messaging-sdk-ios](https://github.com/infobip/mobile-messaging-sdk-ios).
 
-| Configuration | Dependency manager used |
-|---|---|
-| SPM disabled and `ios/Podfile` present | CocoaPods |
-| SPM enabled and `Package.swift` available | Swift Package Manager |
+- Use Flutter **3.44.0 or newer** for this integration. Flutter 3.44 defaults to Swift Package Manager for iOS unless it was explicitly disabled. The `flutter config` setting applies to the local Flutter installation.
+- If a `Podfile` exists in your app's `ios/` folder, Flutter keeps using CocoaPods for the dependencies listed in it, alongside the Swift packages. It must not contain any `MobileMessaging` pods.
 
-- Flutter added native SPM support starting with **Flutter 3.24.0**. It is opt-in per Flutter installation via `flutter config`.
-  - With Flutter `v3.44.0` and above, SPM is the default dependency manager for iOS, unless explicitly disabled.
-- If a `Podfile` already exists in your app's `ios/` folder and SPM is enabled, Flutter will keep using CocoaPods along with the available Swift Packages to avoid breaking existing projects with mixed native dependencies. 
-- To completely move to SPM you need to remove the `Podfile` (see migration steps below), but it is not required.
 ---
 
-## Prerequisites for SPM
+## Prerequisites
 
-To use SPM you need:
+For the **11.x** setup below:
 
-- **Flutter 3.24.0 or higher**
+- **Flutter 3.44.0 or higher**, with Swift Package Manager support enabled
 - **Xcode 16 or higher**
 - **iOS deployment target 15.0 or higher**
+- A Swift `AppDelegate.swift` (an Objective-C `AppDelegate.m` is not supported)
 
 ---
 
 ## Migrating from CocoaPods to SPM
+
+These steps cover **plugin 11.x**, for both new integrations and upgrades from 10.x. If you're starting with a new app that has no CocoaPods artifacts, skip step 3.
 
 ### 1. Enable Swift Package Manager support in Flutter
 
@@ -42,85 +46,119 @@ This is a global Flutter tooling setting (stored in your Flutter config), not a 
 
 ### 2. Update the plugin
 
-In your `pubspec.yaml`, make sure you're on plugin version **10.0.0 or above**:
+In your `pubspec.yaml`, update the plugin to version **11.0.0 or above**:
 
 ```yaml
 dependencies:
-  infobip_mobilemessaging: ^10.0.0 # or above
+  infobip_mobilemessaging: ^11.0.0
 ```
 
-### 3. Fetch the dependencies:
+### 3. Remove the CocoaPods artifacts
 
-```bash
-flutter pub get
-```
-
-### 4. Ensure your deployment target is 15.0+
-
-- If you need to raise the minimum deployment target, set it in Xcode's **Runner** target build settings (`IPHONEOS_DEPLOYMENT_TARGET`) and set it to `15.0` or higher.
-
-- After changing the deployment target, run the following command from the application:
-
-```bash
-flutter build ios --config-only
-```
-
-### 5. (Optional) Remove CocoaPods artifacts
-
-If all of your iOS dependencies already support Swift Package Manager, the legacy Cocoapods artifacts can be removed:
+If your app no longer needs CocoaPods for any dependency, remove its CocoaPods artifacts. Keep `Runner.xcworkspace` and its Runner project reference:
 
 ```bash
 cd ios
+pod deintegrate
 rm -f Podfile Podfile.lock
 rm -rf Pods
-pod deintegrate
 cd ..
 ```
 
-### 6. Regenerate the iOS project files
+If other dependencies of your app still require CocoaPods, keep the `Podfile` for them, but remove any `MobileMessaging` pods from it and run `pod install`.
+
+### 4. Ensure your deployment target is 15.0+
+
+Set the minimum deployment target in Xcode's **Runner** target build settings (`IPHONEOS_DEPLOYMENT_TARGET`) to `15.0` or higher.
+
+### 5. Generate Flutter’s Swift package integration
 
 ```bash
 flutter pub get
-flutter build ios
+flutter build ios --config-only
 ```
 
-`flutter pub get` regenerates `ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage`, which now references this plugin's `Package.swift` instead of a `.podspec`. `flutter build` (or opening the project in Xcode) triggers Xcode to resolve the SPM graph, fetching `MobileMessaging` and its dependencies from [mobile-messaging-sdk-ios](https://github.com/infobip/mobile-messaging-sdk-ios).
+Flutter generates `ios/Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage` from the plugin manifests. Xcode resolves the package dependencies when you build. Do not edit the generated package.
 
-### 6. Open and modify the Runner's AppDelegate
+### 6. Update the Runner's AppDelegate
 
-- Open `ios/Runner.xcodeproj` if only Swift Package Manager dependencies are used in the application
-- Open `ios/Runner.xcworkspace` if both Swift Package Manager and Cocoapods dependencies are used in the application
+Open `ios/Runner.xcworkspace` in Xcode. The `MobileMessaging` module is provided through the plugin's Swift package, so you don't need to add the SDK package or link it to the **Runner** target yourself. If you use a notification service extension, link the `MobileMessagingNotificationExtension` product to the extension target.
 
-- Once the project is opened, go to `Runner > AppDelegate.swift` where the `MobileMessagingPluginApplicationDelegate` is located, and change the import from `MobileMessaging` to `infobip_mobilemessaging`.
-
-The `AppDelegate.swift` should now look like this:
+Use a Swift `AppDelegate.swift`. Register Flutter plugins when the implicit engine is ready, then install the SDK's notification delegate:
 
 ```swift
-import UIKit
 import Flutter
-import infobip_mobilemessaging
+import UIKit
+import MobileMessaging
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
-  override func application(
-    _ application: UIApplication,
-    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
-  ) -> Bool {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     MobileMessagingPluginApplicationDelegate.install()
-    GeneratedPluginRegistrant.register(with: self)
-    return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }
 ```
-- After modifying the Swift file, run the project.
+
+If your app already implements this callback, add the installer after registration rather than registering plugins twice. For an app using the iOS scene lifecycle, keep your scene delegate based on `FlutterSceneDelegate`. An Objective-C `AppDelegate.m` is not supported by this plugin integration. Build from Xcode or run `flutter run -d <device-id>` from the Flutter project.
+
+---
+
+## Swift Package Manager on plugin 10.x
+
+Use these steps if you want SwiftPM **without upgrading to 11.x**. Plugin 10.x ships both a Swift package manifest and a podspec. With SwiftPM enabled, use the Swift package for Mobile Messaging. Other dependencies can still use CocoaPods.
+
+**Prerequisites:** Xcode 16 or newer, an iOS deployment target of 15.0 or higher, and a Swift `AppDelegate.swift` for the SPM integration. Flutter introduced the SwiftPM flag in 3.24, but that alone does not guarantee compatibility with the plugin's Swift package. Use Flutter 3.44 or newer for the steps below.
+
+1. Keep the plugin on **10.x** in `pubspec.yaml`, for example:
+
+   ```yaml
+   dependencies:
+     infobip_mobilemessaging: ^10.0.0
+   ```
+
+2. Enable SPM and generate the iOS project configuration from the Flutter app directory:
+
+   ```bash
+   flutter config --enable-swift-package-manager
+   flutter pub get
+   flutter build ios --config-only
+   ```
+
+3. Keep `ios/Runner.xcworkspace` and open it in Xcode. If switching this app from CocoaPods, remove any explicit Mobile Messaging pod entries so the SDK isn't linked twice. [Removing all CocoaPods artifacts](#3-remove-the-cocoapods-artifacts) is optional and applies only if no other app dependencies need them.
+4. In `ios/Runner/AppDelegate.swift`, use `import infobip_mobilemessaging` for the 10.x SwiftPM delegate. Unlike 11.x, **the plugin itself** provides the delegate, so you don't need to link `MobileMessaging` directly just to call `install()`.
+
+   For an app that still registers Flutter plugins in `didFinishLaunchingWithOptions`:
+
+   ```swift
+   import Flutter
+   import UIKit
+   import infobip_mobilemessaging
+
+   @main
+   @objc class AppDelegate: FlutterAppDelegate {
+     override func application(
+       _ application: UIApplication,
+       didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
+     ) -> Bool {
+       MobileMessagingPluginApplicationDelegate.install()
+       GeneratedPluginRegistrant.register(with: self)
+       return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+     }
+   }
+   ```
+
+   If your app already uses `FlutterImplicitEngineDelegate`, keep registering plugins in `didInitializeImplicitFlutterEngine` and call `install()` after registration, as in the [11.x snippet](#6-update-the-runners-appdelegate), but keep the **10.x** `import infobip_mobilemessaging`. Do not register plugins twice.
+5. Build from Xcode or run `flutter run -d <device-id>` from the Flutter project.
+
 ---
 
 ### Rich notifications
-To integrate the Notification Service Extension for Rich Notifications and better delivery reporting on iOS with Swift Package Manager, following the guide [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager#Notification-Service-Extension).
+To integrate the Notification Service Extension for Rich Notifications and better delivery reporting on iOS, follow the guide [here](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Swift-Package-Manager#notification-service-extension).
 
 ### WebRTCUI is opt-in
 
-Just like the CocoaPods integration (where `MobileMessaging/WebRTCUI` is only added when `$WebRTCUIEnabled` is set in the Podfile), the SPM integration does **not** download or link WebRTCUI by default. To enable it, set the `INFOBIP_WEBRTCUI_ENABLED` environment variable to `1` (or `true`) in the environment that resolves the package, before running `flutter pub get` / `flutter build ios`:
+The SPM integration does **not** download or link WebRTCUI by default. To enable it, set the `INFOBIP_WEBRTCUI_ENABLED` environment variable to `1` (or `true`) in the environment that resolves the package, before running `flutter pub get` / `flutter build ios`:
 
 ```bash
 export INFOBIP_WEBRTCUI_ENABLED=1
@@ -133,7 +171,10 @@ If you toggle the flag after the package has already been resolved, clear the ca
 
 ## Staying on CocoaPods
 
-If you are not ready to migrate, disable the SPM flag and keep the existing `ios/Podfile` in your project:
+> ### Notice
+> Staying on CocoaPods is **DEPRECATED** and only possible with plugin versions below 11.0.0, which will not receive iOS updates after the CocoaPods Trunk becomes read-only. Plugin 11.0.0 and newer can't be integrated via CocoaPods.
+
+To keep using a plugin version below 11.0.0 with CocoaPods, disable the SPM flag and keep the existing `ios/Podfile` in your project:
 ```bash
 # disable the SPM flag
 flutter config --no-enable-swift-package-manager
@@ -145,10 +186,6 @@ flutter pub get
 flutter build ios
 ```
 
-No changes to the plugin are needed, as the `.podspec` remains published and CocoaPods will continue to be used exactly as before.
-
-The plugin will receive updates, including new features and bug fixes with the CocoaPods integration, until the official CocoaPods Trunk becomes permanently read-only. After that period, the iOS part of the plugin will receive regular updates only via Swift Package Manager.
-
 ---
 
 ## Troubleshooting
@@ -159,7 +196,11 @@ Ensure you have a stable internet connection the first time Xcode resolves packa
 
 ### Module 'infobip_mobilemessaging' not found
 
-If you are getting the error above when using the dependency in the the example (or your) application, this usually means that support for Swift Package Manager was not enabled in the Flutter configuration. Simply run the following command to enable it:
+On **10.x** with SPM, this is the correct module for the delegate. Check that SwiftPM is enabled, run `flutter pub get` and `flutter build ios --config-only`, and reopen `ios/Runner.xcworkspace`. If you upgraded to **11.x**, change the delegate import to `MobileMessaging` instead.
+
+### Module 'MobileMessaging' not found
+
+On **11.x**, check that Swift Package Manager is enabled and that Flutter generated its package integration (`flutter pub get`, then `flutter build ios --config-only`). If Swift Package Manager was disabled, enable it:
 
 ```bash
 flutter config --enable-swift-package-manager
@@ -178,9 +219,4 @@ flutter build ios --config-only
 
 ### Still seeing CocoaPods being used after enabling the flag
 
-Navigate to the `ios` folder and run the following command:
-```bash
-pod deintegrate
-```
-This will remove the Pods manifests, frameworks and `xcconfig` files.
-After running the command, reopen the `Runner` project and run the application.
+Follow [step 3 of the migration guide above](#3-remove-the-cocoapods-artifacts). Other Flutter plugins may still use CocoaPods; that does not mean this plugin does. Keep `Runner.xcworkspace` and reopen it after the migration.

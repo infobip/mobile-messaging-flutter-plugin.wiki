@@ -44,7 +44,17 @@ See [`Example/android/build.gradle`](https://github.com/infobip/mobile-messaging
     
 <img width="364" alt="backgroundModes" src="https://user-images.githubusercontent.com/11720218/205301005-7e8e69ec-f550-4a1e-a3f9-18b2ad5ae40c.png">
 
-3. Then, you will need to add few lines in your `Podfile`. The first is to declare, within the definition of your Pod Target, a variable called `WebRTCUIEnabled`, needed for downloading the required dependencies when triggering pod install (or pod update):
+3. Then, enable the WebRTCUI module: set the `INFOBIP_WEBRTCUI_ENABLED` environment variable to `1` in the environment that resolves the Swift packages, before running `flutter pub get` / `flutter build ios`:
+    ```bash
+    export INFOBIP_WEBRTCUI_ENABLED=1
+    flutter build ios
+    ```
+    See [WebRTCUI is opt-in](Swift-Package-Manager-integration#webrtcui-is-opt-in) for details on resolving packages from Xcode and clearing cached resolution.
+
+> ### Notice
+> The `Podfile` setup below is **DEPRECATED** and applies to plugin versions below 11.0.0 (CocoaPods integration) only.
+
+With CocoaPods, you will need to add few lines in your `Podfile`. The first is to declare, within the definition of your Pod Target, a variable called `WebRTCUIEnabled`, needed for downloading the required dependencies when triggering pod install (or pod update):
     ```javascript
     $WebRTCUIEnabled = true
     ```
@@ -59,7 +69,7 @@ if (target.name&.eql?('infobip_mobilemessaging'))
 end
 ```
 
-We offer, within the app in `Example/ios`, a podfile example with all the needed changes in the proper place, as guidance.
+The current example no longer ships a Podfile. These legacy instructions apply only to older releases that still use CocoaPods.
 
 # Configuration Setup
 

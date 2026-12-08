@@ -99,7 +99,7 @@ InfobipMobilemessaging.unregister(LibraryEvent.actionTapped, _handleDeeplinkEven
 
 ### Register iOS application for custom URL scheme as described [here](https://flutter.dev/docs/development/ui/navigation/deep-linking#enable-deep-linking-on-ios)
 
-In provided example iOS application is registered for `com.infobip.mobilemessaging` scheme. Check project by opening [Runner.xcworkspace](https://github.com/infobip/mobile-messaging-flutter-plugin/tree/main/example/ios/Runner.xcworkspace) in Xcode, other changes are in [Info.plist](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/ios/Runner/Info.plist)
+In provided example iOS application is registered for `com.infobip.mobilemessaging` scheme. Check project by opening [Runner.xcodeproj](https://github.com/infobip/mobile-messaging-flutter-plugin/tree/main/example/ios/Runner.xcodeproj) in Xcode, other changes are in [Info.plist](https://github.com/infobip/mobile-messaging-flutter-plugin/blob/main/example/ios/Runner/Info.plist)
 
 ### Register Android application for custom URL scheme as described [here](https://flutter.dev/docs/development/ui/navigation/deep-linking#enable-deep-linking-on-android)
 

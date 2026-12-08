@@ -1,4 +1,5 @@
 * [Changes in documentation](#changes-in-documentation)
+* [Migration from `10.x` to `11.0`](#migration-from-10x-to-110)
 * [Migration from `10.4.x` to `10.5.x`](#migration-from-104x-to-105x)
 * [Migration from `9.10.x` to `10.0`](#migration-from-910x-to-100)
 * [Migration from `9.9.x` to `9.10.x`](#migration-from-99x-to-910x)
@@ -17,6 +18,37 @@
 ## Changes in documentation
 
 `Basic In-App notifications` renamed to [Mirror Push notifications](Mirror-push-notifications), `Full featured in-app notifications` renamed to [In-App messages](In-App-messages).
+
+## Migration from `10.x` to `11.0`
+
+Since 11.0.0, the iOS side of the plugin uses **Swift Package Manager (SPM)** only. CocoaPods remains an option only on older plugin versions that still ship a podspec.
+
+### Breaking change: Swift Package Manager only (iOS)
+
+#### Migration steps
+
+1. Make sure you use Flutter 3.44.0 or higher, and enable SPM: `flutter config --enable-swift-package-manager`.
+2. Update the plugin to `^11.0.0` and run `flutter pub get`.
+3. Remove the CocoaPods artifacts (`pod deintegrate`, `Podfile`, `Podfile.lock`, `Pods`), or, if other dependencies still need CocoaPods, remove only the `MobileMessaging` pods from your `Podfile`.
+4. Update your `AppDelegate.swift` as described below.
+
+See the full guide: [Swift Package Manager integration](Swift-Package-Manager-integration).
+
+### Breaking change: `MobileMessagingPluginApplicationDelegate` moved to the iOS SDK
+
+`MobileMessagingPluginApplicationDelegate` is now provided by the iOS SDK's `MobileMessaging` module, instead of the plugin. Its API is unchanged.
+
+| Old (10.x) | New (11.0) |
+| --- | --- |
+| `import infobip_mobilemessaging` (SPM) or `import MobileMessaging` (CocoaPods) | `import MobileMessaging` |
+
+Call `MobileMessagingPluginApplicationDelegate.install()` after plugin registration in `didInitializeImplicitFlutterEngine`. The [Swift Package Manager guide](Swift-Package-Manager-integration#6-update-the-runners-appdelegate) shows the complete example.
+
+### Breaking change: Objective-C `AppDelegate.m` is no longer supported
+
+Use a Swift `AppDelegate.swift` with plugin 11.0.0 and later. See the [Runner AppDelegate setup](Swift-Package-Manager-integration#6-update-the-runners-appdelegate).
+
+For more details on the iOS SDK changes, see the [iOS SDK migration guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Migration-guides#migration-guide-from-15x-to-16x).
 
 ## Migration from `10.4.x` to `10.5.x`
 

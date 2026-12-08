@@ -44,9 +44,14 @@ await InfobipMobilemessaging.init(
 
 ### iOS
 
-1. Install CocoaPods dependencies — run `cd example/ios` & `pod install`.
-2. Open the project in Xcode and select your development team for signing the app for the `Runner` target.
-3. [Integrate the Notification Service Extension](Delivery-improvements-and-rich-content-notifications) to enable rich notifications and reliable delivery reporting.
+1. From the `example` directory, use Flutter 3.44 or newer and run:
+   ```bash
+   flutter config --enable-swift-package-manager
+   flutter pub get
+   flutter run # or flutter run -d <device-id> to target a specific device
+   ```
+2. To build from Xcode, first run `flutter build ios --config-only`, then open `example/ios/Runner.xcodeproj`. For a physical device, set the development team on both Runner and the bundled Notification Service Extension.
+3. To test push delivery, configure a valid application code and [the Notification Service Extension and App Group](Delivery-improvements-and-rich-content-notifications).
 
 > **Warning**
 > Before running the example app on iOS, make sure:
